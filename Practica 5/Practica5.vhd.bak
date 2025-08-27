@@ -1,0 +1,131 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity Proyecto is
+    port(
+        clk: in std_logic;                        -- Reloj del sistema
+        rs: in std_logic_vector(3 downto 0);      -- Registro fuente 1 (4 bits)
+        rt: in std_logic_vector(3 downto 0);      -- Registro fuente 2 (4 bits)
+        f1: in std_logic;                         -- Botón función 1 (suma)
+        f2: in std_logic;                         -- Botón función 2 (resta)
+        f3: in std_logic;                         -- Botón función 3 (visualización)
+        salida: out std_logic;                    -- Salida del reloj dividido
+        rd: out std_logic_vector(3 downto 0);     -- Registro destino (resultado)
+        display: out std_logic_vector(6 downto 0) -- Salida para el display de 7 segmentos
+    );
+end Proyecto;
+
+architecture behavioral of Proyecto is
+    -- Constantes para códigos de función
+    constant FUNCT_ADD : std_logic_vector(3 downto 0) := "0001";
+    constant FUNCT_SUB : std_logic_vector(3 downto 0) := "0010";
+    
+    -- Señales internas
+    signal contador: integer range 0 to 10 := 0;
+    signal clk_aux: std_logic := '0';
+    signal rd_temp: std_logic_vector(3 downto 0) := "0000";
+    signal shamt: std_logic_vector(3 downto 0) := "0000";
+    signal funct: std_logic_vector(3 downto 0) := "0000";
+    signal op: std_logic_vector(3 downto 0) := "0000";
+    
+    -- Señales para visualización
+    signal contador_display: integer range 0 to 5 := 0;
+    signal valor_display: std_logic_vector(3 downto 0) := "0000";
+    signal salida_display: std_logic_vector(6 downto 0) := "0111111"; -- Inicializado con "0"
+    
+begin
+    -- Divisor de frecuencia
+    divisor_frecuencia: process(clk) 
+    begin
+        if rising_edge(clk) then
+            if (contador = 50000000) then
+                clk_aux <= not(clk_aux);
+                contador <= 0;
+            else
+                contador <= contador + 1;
+            end if;
+        end if;    
+    end process;
+    
+    -- Conectar reloj auxiliar a la salida
+    salida <= clk_aux;
+    
+    -- Proceso ALU
+    operaciones: process(clk)
+    begin
+        if rising_edge(clk) then
+            if f1 = '1' and f2 = '0' then
+                -- Suma
+                rd_temp <= std_logic_vector(unsigned(rs) + unsigned(rt));
+                funct <= FUNCT_ADD;
+                op <= FUNCT_ADD;
+            elsif f2 = '1' and f1 = '0' then
+                -- Resta
+                rd_temp <= std_logic_vector(unsigned(rs) - unsigned(rt));
+                funct <= FUNCT_SUB;
+                op <= FUNCT_SUB;
+            end if;
+        end if;
+    end process;
+    
+    -- Asignación directa del resultado
+    rd <= rd_temp;
+    
+    -- Control de visualización f3
+    display_control: process(clk)
+    begin
+        if rising_edge(clk) then
+            if f3 = '1' then
+                -- Cada ciclo de reloj con f3 activo, cambia el display
+                if contador_display = 5 then
+                    contador_display <= 0;
+                else
+                    contador_display <= contador_display + 1;
+                end if;
+            end if;
+        end if;
+    end process;
+    
+    -- Multiplexor de visualización (simplificado)
+    Asignacion_display: process(contador_display, rs, rt, rd_temp, funct, op)
+    begin
+        case contador_display is
+            when 0 => valor_display <= funct;    -- Código de función
+            when 1 => valor_display <= shamt;    -- Desplazamiento
+            when 2 => valor_display <= rd_temp;  -- Resultado
+            when 3 => valor_display <= rt;       -- Registro rt
+            when 4 => valor_display <= rs;       -- Registro rs
+            when 5 => valor_display <= op;       -- Código operación
+            when others => valor_display <= rd_temp;
+        end case;
+    end process;
+    
+    -- Decodificador 7 segmentos (modificado)
+    Mostrar_Display: process(valor_display)
+    begin
+        case valor_display is
+            when "0000" => salida_display <= "0111111"; -- 0 (lógica positiva para simulación)
+            when "0001" => salida_display <= "0000110"; -- 1
+            when "0010" => salida_display <= "1011011"; -- 2
+            when "0011" => salida_display <= "1001111"; -- 3
+            when "0100" => salida_display <= "1100110"; -- 4
+            when "0101" => salida_display <= "1101101"; -- 5
+            when "0110" => salida_display <= "1111101"; -- 6
+            when "0111" => salida_display <= "0000111"; -- 7
+            when "1000" => salida_display <= "1111111"; -- 8
+            when "1001" => salida_display <= "1101111"; -- 9
+            when "1010" => salida_display <= "1110111"; -- A
+            when "1011" => salida_display <= "1111100"; -- b
+            when "1100" => salida_display <= "0111001"; -- C
+            when "1101" => salida_display <= "1011110"; -- d
+            when "1110" => salida_display <= "1111001"; -- E
+            when "1111" => salida_display <= "1110001"; -- F
+            when others => salida_display <= "0000000";
+        end case;
+    end process;
+    
+    -- Asignación directa al display
+    display <= salida_display;
+
+end behavioral;

@@ -1,0 +1,568 @@
+TimeQuest Timing Analyzer report for ram
+Wed Jun 18 07:58:32 2025
+Quartus Prime Version 17.1.0 Build 590 10/25/2017 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Fmax Summary
+  6. Setup Summary
+  7. Hold Summary
+  8. Recovery Summary
+  9. Removal Summary
+ 10. Minimum Pulse Width Summary
+ 11. Setup: 'RW'
+ 12. Setup: 'H'
+ 13. Hold: 'H'
+ 14. Hold: 'RW'
+ 15. Recovery: 'RW'
+ 16. Removal: 'RW'
+ 17. Setup Transfers
+ 18. Hold Transfers
+ 19. Recovery Transfers
+ 20. Removal Transfers
+ 21. Report TCCS
+ 22. Report RSKM
+ 23. Unconstrained Paths Summary
+ 24. Clock Status Summary
+ 25. Unconstrained Input Ports
+ 26. Unconstrained Output Ports
+ 27. Unconstrained Input Ports
+ 28. Unconstrained Output Ports
+ 29. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2017  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                           ;
++-----------------------+-----------------------------------------------------+
+; Quartus Prime Version ; Version 17.1.0 Build 590 10/25/2017 SJ Lite Edition ;
+; Timing Analyzer       ; TimeQuest                                           ;
+; Revision Name         ; ram                                                 ;
+; Device Family         ; MAX V                                               ;
+; Device Name           ; 5M240ZT100C5                                        ;
+; Timing Models         ; Final                                               ;
+; Delay Model           ; Slow Model                                          ;
+; Rise/Fall Delays      ; Unavailable                                         ;
++-----------------------+-----------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 2           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; H          ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { H }   ;
+; RW         ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { RW }  ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++-------------------------------------------------+
+; Fmax Summary                                    ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 60.41 MHz ; 60.41 MHz       ; H          ;      ;
+; 67.91 MHz ; 67.91 MHz       ; RW         ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++---------------------------------+
+; Setup Summary                   ;
++-------+---------+---------------+
+; Clock ; Slack   ; End Point TNS ;
++-------+---------+---------------+
+; RW    ; -16.692 ; -172.691      ;
+; H     ; -15.553 ; -139.493      ;
++-------+---------+---------------+
+
+
++--------------------------------+
+; Hold Summary                   ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; H     ; -0.649 ; -0.649        ;
+; RW    ; 2.317  ; 0.000         ;
++-------+--------+---------------+
+
+
++---------------------------------+
+; Recovery Summary                ;
++-------+---------+---------------+
+; Clock ; Slack   ; End Point TNS ;
++-------+---------+---------------+
+; RW    ; -10.647 ; -24.190       ;
++-------+---------+---------------+
+
+
++-------------------------------+
+; Removal Summary               ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; RW    ; 2.442 ; 0.000         ;
++-------+-------+---------------+
+
+
++--------------------------------+
+; Minimum Pulse Width Summary    ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; H     ; -2.289 ; -2.289        ;
+; RW    ; -2.289 ; -2.289        ;
++-------+--------+---------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Setup: 'RW'                                                                                                   ;
++---------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+; Slack   ; From Node ; To Node           ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++---------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+; -16.692 ; CB1[1]    ; LEDS_RAM[1]$latch ; H            ; RW          ; 1.000        ; -2.742     ; 9.018      ;
+; -15.048 ; CB1[2]    ; LEDS_RAM[2]$latch ; H            ; RW          ; 1.000        ; -4.333     ; 5.806      ;
+; -14.643 ; CB0[2]    ; LEDS_RAM[2]$latch ; H            ; RW          ; 1.000        ; -5.682     ; 4.052      ;
+; -14.526 ; CB3[1]    ; LEDS_RAM[1]$latch ; H            ; RW          ; 1.000        ; -4.887     ; 4.707      ;
+; -14.378 ; CB1[0]    ; LEDS_RAM[0]$latch ; H            ; RW          ; 1.000        ; -2.684     ; 7.644      ;
+; -14.013 ; CB2[0]    ; LEDS_RAM[0]$latch ; H            ; RW          ; 1.000        ; -2.678     ; 7.285      ;
+; -13.726 ; CB1[1]    ; LEDS_RAM[1]$latch ; RW           ; RW          ; 1.000        ; 0.224      ; 9.018      ;
+; -13.612 ; D[1]~1    ; CB1[1]            ; RW           ; RW          ; 1.000        ; -3.116     ; 5.364      ;
+; -13.334 ; CB0[1]    ; LEDS_RAM[1]$latch ; H            ; RW          ; 1.000        ; -5.634     ; 2.768      ;
+; -12.870 ; CB3[0]    ; LEDS_RAM[0]$latch ; H            ; RW          ; 1.000        ; -2.868     ; 5.952      ;
+; -12.777 ; D[1]~1    ; CB2[1]            ; RW           ; RW          ; 1.000        ; -3.143     ; 5.358      ;
+; -12.751 ; CB2[1]    ; LEDS_RAM[1]$latch ; H            ; RW          ; 1.000        ; -1.748     ; 6.071      ;
+; -12.527 ; CB3[1]    ; LEDS_RAM[1]$latch ; RW           ; RW          ; 1.000        ; -2.888     ; 4.707      ;
+; -12.504 ; CB3[2]    ; LEDS_RAM[2]$latch ; H            ; RW          ; 1.000        ; -2.898     ; 4.697      ;
+; -12.082 ; CB1[2]    ; LEDS_RAM[2]$latch ; RW           ; RW          ; 1.000        ; -1.367     ; 5.806      ;
+; -12.075 ; CB0[0]    ; LEDS_RAM[0]$latch ; H            ; RW          ; 1.000        ; -5.547     ; 2.478      ;
+; -12.014 ; CB2[0]    ; LEDS_RAM[0]$latch ; RW           ; RW          ; 1.000        ; -0.679     ; 7.285      ;
+; -11.861 ; D[0]~2    ; CB1[0]            ; RW           ; RW          ; 1.000        ; -3.119     ; 3.662      ;
+; -11.770 ; D[0]~2    ; CB0[0]            ; RW           ; RW          ; 1.000        ; -0.253     ; 8.237      ;
+; -11.680 ; CB0[2]    ; LEDS_RAM[2]$latch ; RW           ; RW          ; 1.000        ; -2.719     ; 4.052      ;
+; -11.494 ; CB2[2]    ; LEDS_RAM[2]$latch ; H            ; RW          ; 1.000        ; -2.709     ; 3.876      ;
+; -11.412 ; CB1[0]    ; LEDS_RAM[0]$latch ; RW           ; RW          ; 1.000        ; 0.282      ; 7.644      ;
+; -10.871 ; CB3[0]    ; LEDS_RAM[0]$latch ; RW           ; RW          ; 1.000        ; -0.869     ; 5.952      ;
+; -10.846 ; D[2]~0    ; CB3[2]            ; RW           ; RW          ; 1.000        ; -1.959     ; 3.531      ;
+; -10.752 ; CB2[1]    ; LEDS_RAM[1]$latch ; RW           ; RW          ; 1.000        ; 0.251      ; 6.071      ;
+; -10.505 ; CB3[2]    ; LEDS_RAM[2]$latch ; RW           ; RW          ; 1.000        ; -0.899     ; 4.697      ;
+; -10.371 ; CB0[1]    ; LEDS_RAM[1]$latch ; RW           ; RW          ; 1.000        ; -2.671     ; 2.768      ;
+; -10.203 ; D[1]~1    ; CB0[1]            ; RW           ; RW          ; 1.000        ; -0.221     ; 6.488      ;
+; -9.900  ; D[0]~2    ; CB3[0]            ; RW           ; RW          ; 1.000        ; -1.968     ; 3.669      ;
+; -9.770  ; D[0]~2    ; CB2[0]            ; RW           ; RW          ; 1.000        ; -2.158     ; 3.664      ;
+; -9.656  ; D[2]~0    ; CB2[2]            ; RW           ; RW          ; 1.000        ; -2.148     ; 3.536      ;
+; -9.504  ; D[2]~0    ; CB0[2]            ; RW           ; RW          ; 1.000        ; -0.139     ; 6.042      ;
+; -9.495  ; CB2[2]    ; LEDS_RAM[2]$latch ; RW           ; RW          ; 1.000        ; -0.710     ; 3.876      ;
+; -9.369  ; D[1]~1    ; CB3[1]            ; RW           ; RW          ; 1.000        ; -0.004     ; 5.390      ;
+; -9.112  ; CB0[0]    ; LEDS_RAM[0]$latch ; RW           ; RW          ; 1.000        ; -2.584     ; 2.478      ;
+; -7.305  ; D[2]~0    ; CB1[2]            ; RW           ; RW          ; 1.000        ; -1.491     ; 0.826      ;
++---------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Setup: 'H'                                                                                                    ;
++---------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+; Slack   ; From Node ; To Node           ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++---------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+; -15.553 ; CB1[1]    ; LEDS_RAM[1]$latch ; H            ; H           ; 1.000        ; -1.603     ; 9.018      ;
+; -13.909 ; CB1[2]    ; LEDS_RAM[2]$latch ; H            ; H           ; 1.000        ; -3.194     ; 5.806      ;
+; -13.504 ; CB0[2]    ; LEDS_RAM[2]$latch ; H            ; H           ; 1.000        ; -4.543     ; 4.052      ;
+; -13.387 ; CB3[1]    ; LEDS_RAM[1]$latch ; H            ; H           ; 1.000        ; -3.748     ; 4.707      ;
+; -13.239 ; CB1[0]    ; LEDS_RAM[0]$latch ; H            ; H           ; 1.000        ; -1.545     ; 7.644      ;
+; -12.874 ; CB2[0]    ; LEDS_RAM[0]$latch ; H            ; H           ; 1.000        ; -1.539     ; 7.285      ;
+; -12.587 ; CB1[1]    ; LEDS_RAM[1]$latch ; RW           ; H           ; 1.000        ; 1.363      ; 9.018      ;
+; -12.195 ; CB0[1]    ; LEDS_RAM[1]$latch ; H            ; H           ; 1.000        ; -4.495     ; 2.768      ;
+; -11.731 ; CB3[0]    ; LEDS_RAM[0]$latch ; H            ; H           ; 1.000        ; -1.729     ; 5.952      ;
+; -11.612 ; CB2[1]    ; LEDS_RAM[1]$latch ; H            ; H           ; 1.000        ; -0.609     ; 6.071      ;
+; -11.388 ; CB3[1]    ; LEDS_RAM[1]$latch ; RW           ; H           ; 1.000        ; -1.749     ; 4.707      ;
+; -11.365 ; CB3[2]    ; LEDS_RAM[2]$latch ; H            ; H           ; 1.000        ; -1.759     ; 4.697      ;
+; -10.943 ; CB1[2]    ; LEDS_RAM[2]$latch ; RW           ; H           ; 1.000        ; -0.228     ; 5.806      ;
+; -10.936 ; CB0[0]    ; LEDS_RAM[0]$latch ; H            ; H           ; 1.000        ; -4.408     ; 2.478      ;
+; -10.875 ; CB2[0]    ; LEDS_RAM[0]$latch ; RW           ; H           ; 1.000        ; 0.460      ; 7.285      ;
+; -10.778 ; D[1]~1    ; CB2[1]            ; RW           ; H           ; 1.000        ; -1.144     ; 5.358      ;
+; -10.646 ; D[1]~1    ; CB1[1]            ; RW           ; H           ; 1.000        ; -0.150     ; 5.364      ;
+; -10.541 ; CB0[2]    ; LEDS_RAM[2]$latch ; RW           ; H           ; 1.000        ; -1.580     ; 4.052      ;
+; -10.355 ; CB2[2]    ; LEDS_RAM[2]$latch ; H            ; H           ; 1.000        ; -1.570     ; 3.876      ;
+; -10.273 ; CB1[0]    ; LEDS_RAM[0]$latch ; RW           ; H           ; 1.000        ; 1.421      ; 7.644      ;
+; -9.732  ; CB3[0]    ; LEDS_RAM[0]$latch ; RW           ; H           ; 1.000        ; 0.270      ; 5.952      ;
+; -9.613  ; CB2[1]    ; LEDS_RAM[1]$latch ; RW           ; H           ; 1.000        ; 1.390      ; 6.071      ;
+; -9.366  ; CB3[2]    ; LEDS_RAM[2]$latch ; RW           ; H           ; 1.000        ; 0.240      ; 4.697      ;
+; -9.232  ; CB0[1]    ; LEDS_RAM[1]$latch ; RW           ; H           ; 1.000        ; -1.532     ; 2.768      ;
+; -8.895  ; D[0]~2    ; CB1[0]            ; RW           ; H           ; 1.000        ; -0.153     ; 3.662      ;
+; -8.847  ; D[2]~0    ; CB3[2]            ; RW           ; H           ; 1.000        ; 0.040      ; 3.531      ;
+; -8.807  ; D[0]~2    ; CB0[0]            ; RW           ; H           ; 1.000        ; 2.710      ; 8.237      ;
+; -8.356  ; CB2[2]    ; LEDS_RAM[2]$latch ; RW           ; H           ; 1.000        ; 0.429      ; 3.876      ;
+; -7.973  ; CB0[0]    ; LEDS_RAM[0]$latch ; RW           ; H           ; 1.000        ; -1.445     ; 2.478      ;
+; -7.901  ; D[0]~2    ; CB3[0]            ; RW           ; H           ; 1.000        ; 0.031      ; 3.669      ;
+; -7.771  ; D[0]~2    ; CB2[0]            ; RW           ; H           ; 1.000        ; -0.159     ; 3.664      ;
+; -7.657  ; D[2]~0    ; CB2[2]            ; RW           ; H           ; 1.000        ; -0.149     ; 3.536      ;
+; -7.370  ; D[1]~1    ; CB3[1]            ; RW           ; H           ; 1.000        ; 1.995      ; 5.390      ;
+; -7.240  ; D[1]~1    ; CB0[1]            ; RW           ; H           ; 1.000        ; 2.742      ; 6.488      ;
+; -6.541  ; D[2]~0    ; CB0[2]            ; RW           ; H           ; 1.000        ; 2.824      ; 6.042      ;
+; -4.339  ; D[2]~0    ; CB1[2]            ; RW           ; H           ; 1.000        ; 1.475      ; 0.826      ;
++---------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Hold: 'H'                                                                                                    ;
++--------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node ; To Node           ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+; -0.649 ; D[2]~0    ; CB1[2]            ; RW           ; H           ; 0.000        ; 1.475      ; 0.826      ;
+; 3.218  ; D[2]~0    ; CB0[2]            ; RW           ; H           ; 0.000        ; 2.824      ; 6.042      ;
+; 3.395  ; D[1]~1    ; CB3[1]            ; RW           ; H           ; 0.000        ; 1.995      ; 5.390      ;
+; 3.447  ; CB2[2]    ; LEDS_RAM[2]$latch ; RW           ; H           ; 0.000        ; 0.429      ; 3.876      ;
+; 3.491  ; D[2]~0    ; CB3[2]            ; RW           ; H           ; 0.000        ; 0.040      ; 3.531      ;
+; 3.638  ; D[0]~2    ; CB3[0]            ; RW           ; H           ; 0.000        ; 0.031      ; 3.669      ;
+; 3.685  ; D[2]~0    ; CB2[2]            ; RW           ; H           ; 0.000        ; -0.149     ; 3.536      ;
+; 3.746  ; D[1]~1    ; CB0[1]            ; RW           ; H           ; 0.000        ; 2.742      ; 6.488      ;
+; 3.815  ; D[0]~2    ; CB1[0]            ; RW           ; H           ; 0.000        ; -0.153     ; 3.662      ;
+; 3.823  ; D[0]~2    ; CB2[0]            ; RW           ; H           ; 0.000        ; -0.159     ; 3.664      ;
+; 3.923  ; CB0[0]    ; LEDS_RAM[0]$latch ; RW           ; H           ; 0.000        ; -1.445     ; 2.478      ;
+; 4.300  ; CB0[1]    ; LEDS_RAM[1]$latch ; RW           ; H           ; 0.000        ; -1.532     ; 2.768      ;
+; 4.457  ; CB3[2]    ; LEDS_RAM[2]$latch ; RW           ; H           ; 0.000        ; 0.240      ; 4.697      ;
+; 4.681  ; CB2[1]    ; LEDS_RAM[1]$latch ; RW           ; H           ; 0.000        ; 1.390      ; 6.071      ;
+; 5.446  ; CB2[2]    ; LEDS_RAM[2]$latch ; H            ; H           ; 0.000        ; -1.570     ; 3.876      ;
+; 5.514  ; D[1]~1    ; CB1[1]            ; RW           ; H           ; 0.000        ; -0.150     ; 5.364      ;
+; 5.527  ; D[0]~2    ; CB0[0]            ; RW           ; H           ; 0.000        ; 2.710      ; 8.237      ;
+; 5.632  ; CB0[2]    ; LEDS_RAM[2]$latch ; RW           ; H           ; 0.000        ; -1.580     ; 4.052      ;
+; 5.682  ; CB3[0]    ; LEDS_RAM[0]$latch ; RW           ; H           ; 0.000        ; 0.270      ; 5.952      ;
+; 6.034  ; CB1[2]    ; LEDS_RAM[2]$latch ; RW           ; H           ; 0.000        ; -0.228     ; 5.806      ;
+; 6.223  ; CB1[0]    ; LEDS_RAM[0]$latch ; RW           ; H           ; 0.000        ; 1.421      ; 7.644      ;
+; 6.456  ; CB3[2]    ; LEDS_RAM[2]$latch ; H            ; H           ; 0.000        ; -1.759     ; 4.697      ;
+; 6.456  ; CB3[1]    ; LEDS_RAM[1]$latch ; RW           ; H           ; 0.000        ; -1.749     ; 4.707      ;
+; 6.502  ; D[1]~1    ; CB2[1]            ; RW           ; H           ; 0.000        ; -1.144     ; 5.358      ;
+; 6.680  ; CB2[1]    ; LEDS_RAM[1]$latch ; H            ; H           ; 0.000        ; -0.609     ; 6.071      ;
+; 6.825  ; CB2[0]    ; LEDS_RAM[0]$latch ; RW           ; H           ; 0.000        ; 0.460      ; 7.285      ;
+; 6.886  ; CB0[0]    ; LEDS_RAM[0]$latch ; H            ; H           ; 0.000        ; -4.408     ; 2.478      ;
+; 7.263  ; CB0[1]    ; LEDS_RAM[1]$latch ; H            ; H           ; 0.000        ; -4.495     ; 2.768      ;
+; 7.655  ; CB1[1]    ; LEDS_RAM[1]$latch ; RW           ; H           ; 0.000        ; 1.363      ; 9.018      ;
+; 7.681  ; CB3[0]    ; LEDS_RAM[0]$latch ; H            ; H           ; 0.000        ; -1.729     ; 5.952      ;
+; 8.455  ; CB3[1]    ; LEDS_RAM[1]$latch ; H            ; H           ; 0.000        ; -3.748     ; 4.707      ;
+; 8.595  ; CB0[2]    ; LEDS_RAM[2]$latch ; H            ; H           ; 0.000        ; -4.543     ; 4.052      ;
+; 8.824  ; CB2[0]    ; LEDS_RAM[0]$latch ; H            ; H           ; 0.000        ; -1.539     ; 7.285      ;
+; 9.000  ; CB1[2]    ; LEDS_RAM[2]$latch ; H            ; H           ; 0.000        ; -3.194     ; 5.806      ;
+; 9.189  ; CB1[0]    ; LEDS_RAM[0]$latch ; H            ; H           ; 0.000        ; -1.545     ; 7.644      ;
+; 10.621 ; CB1[1]    ; LEDS_RAM[1]$latch ; H            ; H           ; 0.000        ; -1.603     ; 9.018      ;
++--------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Hold: 'RW'                                                                                                   ;
++--------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node ; To Node           ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+; 2.317  ; D[2]~0    ; CB1[2]            ; RW           ; RW          ; 0.000        ; -1.491     ; 0.826      ;
+; 4.586  ; CB2[2]    ; LEDS_RAM[2]$latch ; RW           ; RW          ; 0.000        ; -0.710     ; 3.876      ;
+; 5.062  ; CB0[0]    ; LEDS_RAM[0]$latch ; RW           ; RW          ; 0.000        ; -2.584     ; 2.478      ;
+; 5.394  ; D[1]~1    ; CB3[1]            ; RW           ; RW          ; 0.000        ; -0.004     ; 5.390      ;
+; 5.439  ; CB0[1]    ; LEDS_RAM[1]$latch ; RW           ; RW          ; 0.000        ; -2.671     ; 2.768      ;
+; 5.490  ; D[2]~0    ; CB3[2]            ; RW           ; RW          ; 0.000        ; -1.959     ; 3.531      ;
+; 5.596  ; CB3[2]    ; LEDS_RAM[2]$latch ; RW           ; RW          ; 0.000        ; -0.899     ; 4.697      ;
+; 5.637  ; D[0]~2    ; CB3[0]            ; RW           ; RW          ; 0.000        ; -1.968     ; 3.669      ;
+; 5.684  ; D[2]~0    ; CB2[2]            ; RW           ; RW          ; 0.000        ; -2.148     ; 3.536      ;
+; 5.820  ; CB2[1]    ; LEDS_RAM[1]$latch ; RW           ; RW          ; 0.000        ; 0.251      ; 6.071      ;
+; 5.822  ; D[0]~2    ; CB2[0]            ; RW           ; RW          ; 0.000        ; -2.158     ; 3.664      ;
+; 6.181  ; D[2]~0    ; CB0[2]            ; RW           ; RW          ; 0.000        ; -0.139     ; 6.042      ;
+; 6.585  ; CB2[2]    ; LEDS_RAM[2]$latch ; H            ; RW          ; 0.000        ; -2.709     ; 3.876      ;
+; 6.709  ; D[1]~1    ; CB0[1]            ; RW           ; RW          ; 0.000        ; -0.221     ; 6.488      ;
+; 6.771  ; CB0[2]    ; LEDS_RAM[2]$latch ; RW           ; RW          ; 0.000        ; -2.719     ; 4.052      ;
+; 6.781  ; D[0]~2    ; CB1[0]            ; RW           ; RW          ; 0.000        ; -3.119     ; 3.662      ;
+; 6.821  ; CB3[0]    ; LEDS_RAM[0]$latch ; RW           ; RW          ; 0.000        ; -0.869     ; 5.952      ;
+; 7.173  ; CB1[2]    ; LEDS_RAM[2]$latch ; RW           ; RW          ; 0.000        ; -1.367     ; 5.806      ;
+; 7.362  ; CB1[0]    ; LEDS_RAM[0]$latch ; RW           ; RW          ; 0.000        ; 0.282      ; 7.644      ;
+; 7.595  ; CB3[2]    ; LEDS_RAM[2]$latch ; H            ; RW          ; 0.000        ; -2.898     ; 4.697      ;
+; 7.595  ; CB3[1]    ; LEDS_RAM[1]$latch ; RW           ; RW          ; 0.000        ; -2.888     ; 4.707      ;
+; 7.819  ; CB2[1]    ; LEDS_RAM[1]$latch ; H            ; RW          ; 0.000        ; -1.748     ; 6.071      ;
+; 7.964  ; CB2[0]    ; LEDS_RAM[0]$latch ; RW           ; RW          ; 0.000        ; -0.679     ; 7.285      ;
+; 8.025  ; CB0[0]    ; LEDS_RAM[0]$latch ; H            ; RW          ; 0.000        ; -5.547     ; 2.478      ;
+; 8.402  ; CB0[1]    ; LEDS_RAM[1]$latch ; H            ; RW          ; 0.000        ; -5.634     ; 2.768      ;
+; 8.480  ; D[1]~1    ; CB1[1]            ; RW           ; RW          ; 0.000        ; -3.116     ; 5.364      ;
+; 8.490  ; D[0]~2    ; CB0[0]            ; RW           ; RW          ; 0.000        ; -0.253     ; 8.237      ;
+; 8.501  ; D[1]~1    ; CB2[1]            ; RW           ; RW          ; 0.000        ; -3.143     ; 5.358      ;
+; 8.794  ; CB1[1]    ; LEDS_RAM[1]$latch ; RW           ; RW          ; 0.000        ; 0.224      ; 9.018      ;
+; 8.820  ; CB3[0]    ; LEDS_RAM[0]$latch ; H            ; RW          ; 0.000        ; -2.868     ; 5.952      ;
+; 9.594  ; CB3[1]    ; LEDS_RAM[1]$latch ; H            ; RW          ; 0.000        ; -4.887     ; 4.707      ;
+; 9.734  ; CB0[2]    ; LEDS_RAM[2]$latch ; H            ; RW          ; 0.000        ; -5.682     ; 4.052      ;
+; 9.963  ; CB2[0]    ; LEDS_RAM[0]$latch ; H            ; RW          ; 0.000        ; -2.678     ; 7.285      ;
+; 10.139 ; CB1[2]    ; LEDS_RAM[2]$latch ; H            ; RW          ; 0.000        ; -4.333     ; 5.806      ;
+; 10.328 ; CB1[0]    ; LEDS_RAM[0]$latch ; H            ; RW          ; 0.000        ; -2.684     ; 7.644      ;
+; 11.760 ; CB1[1]    ; LEDS_RAM[1]$latch ; H            ; RW          ; 0.000        ; -2.742     ; 9.018      ;
++--------+-----------+-------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Recovery: 'RW'                                                                                      ;
++---------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; Slack   ; From Node ; To Node ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++---------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; -10.647 ; H         ; D[1]~1  ; H            ; RW          ; 0.500        ; 15.726     ; 18.169     ;
+; -10.147 ; H         ; D[1]~1  ; H            ; RW          ; 1.000        ; 15.726     ; 18.169     ;
+; -8.275  ; H         ; D[2]~0  ; H            ; RW          ; 0.500        ; 15.721     ; 18.163     ;
+; -7.775  ; H         ; D[2]~0  ; H            ; RW          ; 1.000        ; 15.721     ; 18.163     ;
+; -5.268  ; H         ; D[0]~2  ; H            ; RW          ; 0.500        ; 15.728     ; 18.171     ;
+; -4.768  ; H         ; D[0]~2  ; H            ; RW          ; 1.000        ; 15.728     ; 18.171     ;
++---------+-----------+---------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Removal: 'RW'                                                                                     ;
++-------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node ; To Node ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; 2.442 ; H         ; D[2]~0  ; H            ; RW          ; 0.000        ; 15.721     ; 18.163     ;
+; 2.443 ; H         ; D[0]~2  ; H            ; RW          ; 0.000        ; 15.728     ; 18.171     ;
+; 2.443 ; H         ; D[1]~1  ; H            ; RW          ; 0.000        ; 15.726     ; 18.169     ;
+; 2.942 ; H         ; D[2]~0  ; H            ; RW          ; -0.500       ; 15.721     ; 18.163     ;
+; 2.943 ; H         ; D[0]~2  ; H            ; RW          ; -0.500       ; 15.728     ; 18.171     ;
+; 2.943 ; H         ; D[1]~1  ; H            ; RW          ; -0.500       ; 15.726     ; 18.169     ;
++-------+-----------+---------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; H          ; H        ; 0        ; 0        ; 0        ; 12       ;
+; RW         ; H        ; 0        ; 0        ; 0        ; 24       ;
+; H          ; RW       ; 0        ; 0        ; 0        ; 12       ;
+; RW         ; RW       ; 0        ; 0        ; 0        ; 24       ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; H          ; H        ; 0        ; 0        ; 0        ; 12       ;
+; RW         ; H        ; 0        ; 0        ; 0        ; 24       ;
+; H          ; RW       ; 0        ; 0        ; 0        ; 12       ;
+; RW         ; RW       ; 0        ; 0        ; 0        ; 24       ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Recovery Transfers                                                ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; H          ; RW       ; 0        ; 0        ; 3        ; 3        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Removal Transfers                                                 ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; H          ; RW       ; 0        ; 0        ; 3        ; 3        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 11    ; 11   ;
+; Unconstrained Input Port Paths  ; 51    ; 51   ;
+; Unconstrained Output Ports      ; 6     ; 6    ;
+; Unconstrained Output Port Paths ; 6     ; 6    ;
++---------------------------------+-------+------+
+
+
++-------------------------------------+
+; Clock Status Summary                ;
++--------+-------+------+-------------+
+; Target ; Clock ; Type ; Status      ;
++--------+-------+------+-------------+
+; H      ; H     ; Base ; Constrained ;
+; RW     ; RW    ; Base ; Constrained ;
++--------+-------+------+-------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                         ;
++------------+--------------------------------------------------------------------------------------+
+; Input Port ; Comment                                                                              ;
++------------+--------------------------------------------------------------------------------------+
+; A[0]       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; A[1]       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; C[0]       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; C[1]       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R0[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R0[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R0[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R1[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R1[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R1[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; RESET      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++------------+--------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                          ;
++-------------+---------------------------------------------------------------------------------------+
+; Output Port ; Comment                                                                               ;
++-------------+---------------------------------------------------------------------------------------+
+; LEDS_OP[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_OP[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_OP[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_RAM[0] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_RAM[1] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_RAM[2] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+---------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                         ;
++------------+--------------------------------------------------------------------------------------+
+; Input Port ; Comment                                                                              ;
++------------+--------------------------------------------------------------------------------------+
+; A[0]       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; A[1]       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; C[0]       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; C[1]       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R0[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R0[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R0[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R1[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R1[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; R1[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; RESET      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++------------+--------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                          ;
++-------------+---------------------------------------------------------------------------------------+
+; Output Port ; Comment                                                                               ;
++-------------+---------------------------------------------------------------------------------------+
+; LEDS_OP[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_OP[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_OP[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_RAM[0] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_RAM[1] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDS_RAM[2] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+---------------------------------------------------------------------------------------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime TimeQuest Timing Analyzer
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Lite Edition
+    Info: Processing started: Wed Jun 18 07:58:30 2025
+Info: Command: quartus_sta ram -c ram
+Info: qsta_default_script.tcl version: #3
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Warning (335093): TimeQuest Timing Analyzer is analyzing 21 combinational loops as latches. For more details, run the Check Timing command in the TimeQuest Timing Analyzer or view the "User-Specified and Inferred Latches" table in the Analysis & Synthesis report.
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'ram.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name H H
+    Info (332105): create_clock -period 1.000 -name RW RW
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Can't run Report Timing Closure Recommendations. The current device family is not supported.
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -16.692
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):   -16.692            -172.691 RW 
+    Info (332119):   -15.553            -139.493 H 
+Info (332146): Worst-case hold slack is -0.649
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -0.649              -0.649 H 
+    Info (332119):     2.317               0.000 RW 
+Info (332146): Worst-case recovery slack is -10.647
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):   -10.647             -24.190 RW 
+Info (332146): Worst-case removal slack is 2.442
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     2.442               0.000 RW 
+Info (332146): Worst-case minimum pulse width slack is -2.289
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -2.289              -2.289 H 
+    Info (332119):    -2.289              -2.289 RW 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus Prime TimeQuest Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 4671 megabytes
+    Info: Processing ended: Wed Jun 18 07:58:32 2025
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:03
+
+

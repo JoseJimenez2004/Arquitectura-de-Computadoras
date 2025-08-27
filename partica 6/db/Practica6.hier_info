@@ -1,0 +1,9 @@
+|Practica6
+Entrada => Q.DATAIN
+RW => process_0.IN0
+RW => Q.IN0
+Selector => process_0.IN1
+Selector => Q.IN1
+Salida << Salida.DB_MAX_OUTPUT_PORT_TYPE
+
+

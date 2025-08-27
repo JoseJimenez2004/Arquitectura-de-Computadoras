@@ -1,0 +1,179 @@
+<?xml version="1.0"?>
+<!--Created by Liquid XML 2008 (www.liquid-technologies.com) for Altera-->
+<ProgramExecution xmlns:xs="http://www.w3.org/2001/XMLSchema-instance">
+	<QuartusExecution>
+		<AddressBits>64</AddressBits>
+		<ApplicationError>
+		<Bits>64</Bits>
+		<CommandLine>quartus</CommandLine>
+		<ErrorMessage>Access Violation at 0X00000000509ADA62</ErrorMessage>
+		<Line>0</Line>
+		<Platform>windows</Platform>
+		<SourceFile>unknown</SourceFile>
+		<StackTrace>
+	 0x509ada61: (?queryAccessibleInterface@QAccessible@@SAPEAVQAccessibleInterface@@PEAVQObject@@@Z + 0x31)
+	 0x509b403c: (?setRootObject@QAccessible@@SAXPEAVQObject@@@Z + 0x153c)
+	 0x509b52e9: (?setRootObject@QAccessible@@SAXPEAVQObject@@@Z + 0x27e9)
+	0x7ff889383cc5: (AccessibleChildren + 0x295)
+	0x7ff869fcf712:
+	0x7ff86a02ded3: (UiaRaiseAutomationPropertyChangedEvent + 0x207b3)
+	0x7ff86a02d935: (UiaRaiseAutomationPropertyChangedEvent + 0x20215)
+	0x7ff86a024a26: (UiaRaiseAutomationPropertyChangedEvent + 0x17306)
+	0x7ff86a024629: (UiaRaiseAutomationPropertyChangedEvent + 0x16f09)
+	0x7ff89924790a: (PostMessageW + 0x5ba)
+	0x7ff8992675c2: (GetWindowDpiAwarenessContext + 0x1f2)
+	0x7ff899ebffe3: (KiUserCallbackDispatcher + 0x23)
+	0x7ff8976512b3: (NtUserPeekMessage + 0x13)
+	0x7ff89923434e: (PeekMessageW + 0x1de)
+	0x7ff8992342d7: (PeekMessageW + 0x167)
+	 0x503a2d77: (?processEvents@QEventDispatcherWin32@@UEAA_NV?$QFlags@W4ProcessEventsFlag@QEventLoop@@@@@Z + 0x1c7)
+	 0x505d3564: (?translateTouchEvent@QApplicationPrivate@@QEAA_NAEBUtagMSG@@@Z + 0x884)
+	 0x50379cf0: (?exec@QEventLoop@@QEAAHV?$QFlags@W4ProcessEventsFlag@QEventLoop@@@@@Z + 0x230)
+	 0x50970e3c: (?exec@QDialog@@QEAAHXZ + 0xec)
+	0x7fffde505745: (?internal_error_display@AFCQ_MSG_DISPLAY@@UEAAXV?$basic_string@DU?$char_traits@D@_Dinkum_std@@V?$MEM_STL_ALLOCATOR@D@@@_Dinkum_std@@@Z + 0x1c5)
+	0x7ff8842b3d57: (?internal_error@MSG_REPORT@@UEAAXAEBV?$basic_string@DU?$char_traits@D@_Dinkum_std@@V?$MEM_STL_ALLOCATOR@D@@@_Dinkum_std@@@Z + 0x127)
+	0x7ff8842c3e8e: (?set_talkback_xml@MSG_INTERNAL_ERROR@@SAXPEBD_J@Z + 0x109e)
+	0x7ff8842c4269: (?report_fatal@MSG_INTERNAL_ERROR@@SAXPEBDPEAX@Z + 0x179)
+	0x7ff88f854220: (?err_report_fatal_exception@@YAXPEBDPEAX@Z + 0x70)
+	0x7ff88f8544b9: (?err_report_fatal_exception@@YAXPEBDPEAX@Z + 0x309)
+	0x7ff897259f72: (UnhandledExceptionFilter + 0x1f2)
+	0x7ff899ebade7: (RtlEncodeRemotePointer + 0x9d7)
+	0x7ff899ebff4f: (KiUserApcDispatcher + 0xaf)
+	0x7ff899ec06fe: (__chkstk + 0x9e)
+	0x7ff899d9a327: (RtlWow64GetCurrentCpuArea + 0xa97)
+	0x7ff899ec003d: (KiUserExceptionDispatcher + 0x2d)
+	0x7ff49bca939f:
+	 0x509ada63: (?queryAccessibleInterface@QAccessible@@SAPEAVQAccessibleInterface@@PEAVQObject@@@Z + 0x33)
+	 0x509b403c: (?setRootObject@QAccessible@@SAXPEAVQObject@@@Z + 0x153c)
+	 0x509b52e9: (?setRootObject@QAccessible@@SAXPEAVQObject@@@Z + 0x27e9)
+	0x7ff889383cc5: (AccessibleChildren + 0x295)
+	0x7ff869fcf712:
+	0x7ff86a02ded3: (UiaRaiseAutomationPropertyChangedEvent + 0x207b3)
+	0x7ff86a02d935: (UiaRaiseAutomationPropertyChangedEvent + 0x20215)
+	0x7ff86a024a26: (UiaRaiseAutomationPropertyChangedEvent + 0x17306)
+	0x7ff86a024629: (UiaRaiseAutomationPropertyChangedEvent + 0x16f09)
+	0x7ff89924790a: (PostMessageW + 0x5ba)
+	0x7ff8992675c2: (GetWindowDpiAwarenessContext + 0x1f2)
+	0x7ff899ebffe3: (KiUserCallbackDispatcher + 0x23)
+	0x7ff8976512b3: (NtUserPeekMessage + 0x13)
+	0x7ff89923434e: (PeekMessageW + 0x1de)
+	0x7ff8992342d7: (PeekMessageW + 0x167)
+	 0x503a2d77: (?processEvents@QEventDispatcherWin32@@UEAA_NV?$QFlags@W4ProcessEventsFlag@QEventLoop@@@@@Z + 0x1c7)
+	 0x505d3564: (?translateTouchEvent@QApplicationPrivate@@QEAA_NAEBUtagMSG@@@Z + 0x884)
+	 0x50379cf0: (?exec@QEventLoop@@QEAAHV?$QFlags@W4ProcessEventsFlag@QEventLoop@@@@@Z + 0x230)
+	 0x50970e3c: (?exec@QDialog@@QEAAHXZ + 0xec)
+	0x7fffde505745: (?internal_error_display@AFCQ_MSG_DISPLAY@@UEAAXV?$basic_string@DU?$char_traits@D@_Dinkum_std@@V?$MEM_STL_ALLOCATOR@D@@@_Dinkum_std@@@Z + 0x1c5)
+	0x7ff8842b3d57: (?internal_error@MSG_REPORT@@UEAAXAEBV?$basic_string@DU?$char_traits@D@_Dinkum_std@@V?$MEM_STL_ALLOCATOR@D@@@_Dinkum_std@@@Z + 0x127)
+	0x7ff8842c3e8e: (?set_talkback_xml@MSG_INTERNAL_ERROR@@SAXPEBD_J@Z + 0x109e)
+	0x7ff8842c4269: (?report_fatal@MSG_INTERNAL_ERROR@@SAXPEBDPEAX@Z + 0x179)
+	0x7ff88f854220: (?err_report_fatal_exception@@YAXPEBDPEAX@Z + 0x70)
+	0x7ff88f8544b9: (?err_report_fatal_exception@@YAXPEBDPEAX@Z + 0x309)
+	0x7ff897259f72: (UnhandledExceptionFilter + 0x1f2)
+	0x7ff899ebade7: (RtlEncodeRemotePointer + 0x9d7)
+	0x7ff899ebff4f: (KiUserApcDispatcher + 0xaf)
+	0x7ff899ec06fe: (__chkstk + 0x9e)
+	0x7ff899d9a327: (RtlWow64GetCurrentCpuArea + 0xa97)
+	0x7ff899ec003d: (KiUserExceptionDispatcher + 0x2d)
+	0x7ff49809a4cf:
+	 0x509ada63: (?queryAccessibleInterface@QAccessible@@SAPEAVQAccessibleInterface@@PEAVQObject@@@Z + 0x33)
+	 0x509b403c: (?setRootObject@QAccessible@@SAXPEAVQObject@@@Z + 0x153c)
+	 0x509b52e9: (?setRootObject@QAccessible@@SAXPEAVQObject@@@Z + 0x27e9)
+	0x7ff889383cc5: (AccessibleChildren + 0x295)
+	0x7ff869fcf712:
+	0x7ff86a02ded3: (UiaRaiseAutomationPropertyChangedEvent + 0x207b3)
+	0x7ff86a02d935: (UiaRaiseAutomationPropertyChangedEvent + 0x20215)
+	0x7ff86a024a26: (UiaRaiseAutomationPropertyChangedEvent + 0x17306)
+	0x7ff86a024629: (UiaRaiseAutomationPropertyChangedEvent + 0x16f09)
+	0x7ff89924790a: (PostMessageW + 0x5ba)
+	0x7ff8992675c2: (GetWindowDpiAwarenessContext + 0x1f2)
+	0x7ff899ebffe3: (KiUserCallbackDispatcher + 0x23)
+	0x7ff8976512b3: (NtUserPeekMessage + 0x13)
+	0x7ff89923434e: (PeekMessageW + 0x1de)
+	0x7ff8992342d7: (PeekMessageW + 0x167)
+	 0x503a2d77: (?processEvents@QEventDispatcherWin32@@UEAA_NV?$QFlags@W4ProcessEventsFlag@QEventLoop@@@@@Z + 0x1c7)
+	 0x505d3564: (?translateTouchEvent@QApplicationPrivate@@QEAA_NAEBUtagMSG@@@Z + 0x884)
+	 0x50379cf0: (?exec@QEventLoop@@QEAAHV?$QFlags@W4ProcessEventsFlag@QEventLoop@@@@@Z + 0x230)
+	 0x5037e5ff: (?exec@QCoreApplication@@SAHXZ + 0xdf)
+	0x7ff68d75108e:
+	0x7ff8842aa7f8: (?msg_exe_fini@@YAXXZ + 0x58)
+	0x7ff8842aaf3c: (?msg_exe_fini@@YAXXZ + 0x79c)
+	0x7ff884751f14: (??1MEM_SEGMENT_INTERNAL@@UEAA@XZ + 0x194)
+	0x7ff8842ab8bf: (?msg_exe_main@@YAHHPEAPEBDP6AHH0@Z@Z + 0x8f)
+	0x7ff68d751ab2:
+	0x7ff68d7513de:
+	0x7ff898ede8d6: (BaseThreadInitThunk + 0x16)
+	0x7ff899e114fb: (RtlUserThreadStart + 0x2b)
+		</StackTrace>
+		<Subsystem>unknown</Subsystem>
+	</ApplicationError>
+	<Compilation>
+			<CompileID>0</CompileID>
+			<DeviceFamily/>
+			<IncrementalCompilation/>
+			<TopLevelEntityName/>
+		</Compilation>
+		<DateInvoked>2025/04/04 06:49:51</DateInvoked>
+		<ElapsedTime>47</ElapsedTime>
+		<IP>10.100.81.201</IP>
+		<IsInternal>false</IsInternal>
+		<IsQt>true</IsQt>
+		<License>
+			<Edition>Web Edition</Edition>
+			<LicenseHostID/>
+		</License>
+		<Machine>
+			<CPUCountLogical>8</CPUCountLogical>
+			<CPUCountPhysical>1</CPUCountPhysical>
+			<CPUSpeed>2112</CPUSpeed>
+			<Hostname>DESKTOP-6D17PES</Hostname>
+			<NIC>
+				<Address>e86a6486f58d</Address>
+			</NIC>
+			<NIC>
+				<Address>a0a4c594688a</Address>
+			</NIC>
+			<NIC>
+				<Address>a0a4c594688b</Address>
+			</NIC>
+			<NIC>
+				<Address>a2a4c594688a</Address>
+			</NIC>
+			<OS>Windows 7</OS>
+			<OSAddressBits>64</OSAddressBits>
+			<OSVersion>6.2</OSVersion>
+			<Platform>windows</Platform>
+			<ScreenResolution>unknown</ScreenResolution>
+			<TotalPhysicalRAM>16218</TotalPhysicalRAM>
+			<TotalVirtualRAM>2432</TotalVirtualRAM>
+		</Machine>
+		<Name>quartus</Name>
+		<PeakMemoryUsed>0</PeakMemoryUsed>
+		<ProjectRevision>
+			<ProjectName/>
+			<Revision/>
+		</ProjectRevision>
+		<QuartusInstallation>
+			<InstallationID>0</InstallationID>
+			<Version>
+				<Build>162</Build>
+				<BuildSite>SJ</BuildSite>
+				<BuildSuffix/>
+				<Edition>Web Edition</Edition>
+				<ServicePack>0</ServicePack>
+				<VersionNumber>13.1</VersionNumber>
+			</Version>
+		</QuartusInstallation>
+		<QuartusUser>
+			<AlteraUserName/>
+			<FAEContactName/>
+			<TalkbackStatus>
+				<DateSet/>
+				<TalkbackOn>true</TalkbackOn>
+			</TalkbackStatus>
+			<UserID>255543650743693.174166916206076</UserID>
+			<UserName>LENOVO</UserName>
+		</QuartusUser>
+	</QuartusExecution>
+	<SchemaVersion>schema_2013-01-18</SchemaVersion>
+</ProgramExecution>
+

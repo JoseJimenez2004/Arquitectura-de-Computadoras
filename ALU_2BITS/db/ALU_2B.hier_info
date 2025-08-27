@@ -1,0 +1,41 @@
+|ALU_2B
+Z2 => Ci.IN0
+Z2 => C1.IN1
+Z1 => Yi0.IN0
+Z1 => Yi1.IN0
+Z1 => process_0.IN0
+Z1 => process_0.IN0
+Z1 => process_0.IN0
+Z1 => process_0.IN0
+Z0 => Yi0.IN0
+Z0 => Yi1.IN0
+Z0 => process_0.IN1
+Z0 => process_0.IN1
+Z0 => process_0.IN1
+Z0 => process_0.IN1
+B0 => Yi0.IN1
+B0 => r0.IN0
+B0 => r0.IN0
+B0 => Yi0.IN1
+B1 => Yi1.IN1
+B1 => r1.IN0
+B1 => r1.IN0
+B1 => Yi1.IN1
+C0 => Ci.IN1
+A0 => Ci0.IN1
+A0 => Ci0.IN1
+A0 => r0.IN1
+A0 => r0.IN1
+A0 => r0.DATAA
+A0 => r0.DATAB
+A1 => Ci1.IN1
+A1 => Ci1.IN1
+A1 => r1.IN1
+A1 => r1.IN1
+A1 => r1.DATAA
+A1 => r1.DATAB
+r0 << r0$latch.DB_MAX_OUTPUT_PORT_TYPE
+r1 << r1$latch.DB_MAX_OUTPUT_PORT_TYPE
+C2 << Ci1.DB_MAX_OUTPUT_PORT_TYPE
+
+

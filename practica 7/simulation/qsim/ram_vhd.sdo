@@ -1,0 +1,650 @@
+// Copyright (C) 2017  Intel Corporation. All rights reserved.
+// Your use of Intel Corporation's design tools, logic functions 
+// and other software and tools, and its AMPP partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Intel Program License 
+// Subscription Agreement, the Intel Quartus Prime License Agreement,
+// the Intel FPGA IP License Agreement, or other applicable license
+// agreement, including, without limitation, that your use is for
+// the sole purpose of programming logic devices manufactured by
+// Intel and sold by Intel or its authorized distributors.  Please
+// refer to the applicable agreement for further details.
+
+
+// 
+// Device: Altera 5M240ZT100C5 Package TQFP100
+// 
+
+// 
+// This SDF file should be used for ModelSim-Altera (VHDL) only
+// 
+
+(DELAYFILE
+  (SDFVERSION "2.1")
+  (DESIGN "ram")
+  (DATE "06/24/2025 07:27:40")
+  (VENDOR "Altera")
+  (PROGRAM "Quartus Prime")
+  (VERSION "Version 17.1.0 Build 590 10/25/2017 SJ Lite Edition")
+  (DIVIDER .)
+  (TIMESCALE 1 ps)
+
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\D\[0\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (PORT datain (6296:6296:6296) (6296:6296:6296))
+        (PORT oe (7816:7816:7816) (7816:7816:7816))
+        (IOPATH padio combout (986:986:986) (986:986:986))
+        (IOPATH datain padio (2008:2008:2008) (2008:2008:2008))
+        (IOPATH (posedge oe) padio (1522:1522:1522) (1522:1522:1522))
+        (IOPATH (negedge oe) padio (2618:2618:2618) (2618:2618:2618))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\D\[1\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (PORT datain (6878:6878:6878) (6878:6878:6878))
+        (PORT oe (7816:7816:7816) (7816:7816:7816))
+        (IOPATH padio combout (986:986:986) (986:986:986))
+        (IOPATH datain padio (2008:2008:2008) (2008:2008:2008))
+        (IOPATH (posedge oe) padio (1522:1522:1522) (1522:1522:1522))
+        (IOPATH (negedge oe) padio (2618:2618:2618) (2618:2618:2618))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\D\[2\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (PORT datain (6335:6335:6335) (6335:6335:6335))
+        (PORT oe (5826:5826:5826) (5826:5826:5826))
+        (IOPATH padio combout (986:986:986) (986:986:986))
+        (IOPATH datain padio (2008:2008:2008) (2008:2008:2008))
+        (IOPATH (posedge oe) padio (1522:1522:1522) (1522:1522:1522))
+        (IOPATH (negedge oe) padio (2618:2618:2618) (2618:2618:2618))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\D\[3\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (PORT datain (5054:5054:5054) (5054:5054:5054))
+        (PORT oe (5826:5826:5826) (5826:5826:5826))
+        (IOPATH padio combout (986:986:986) (986:986:986))
+        (IOPATH datain padio (2008:2008:2008) (2008:2008:2008))
+        (IOPATH (posedge oe) padio (1522:1522:1522) (1522:1522:1522))
+        (IOPATH (negedge oe) padio (2618:2618:2618) (2618:2618:2618))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\RW\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (IOPATH padio combout (986:986:986) (986:986:986))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\H\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (IOPATH padio combout (986:986:986) (986:986:986))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\D\[3\]\~4\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datac (8455:8455:8455) (8455:8455:8455))
+        (PORT datad (6481:6481:6481) (6481:6481:6481))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\LEDS\[0\]\$latch\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (9846:9846:9846) (9846:9846:9846))
+        (PORT datac (2038:2038:2038) (2038:2038:2038))
+        (PORT datad (6032:6032:6032) (6032:6032:6032))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\LEDS\[1\]\$latch\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (11913:11913:11913) (11913:11913:11913))
+        (PORT datac (3135:3135:3135) (3135:3135:3135))
+        (PORT datad (6031:6031:6031) (6031:6031:6031))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\LEDS\[2\]\$latch\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (11694:11694:11694) (11694:11694:11694))
+        (PORT datac (3136:3136:3136) (3136:3136:3136))
+        (PORT datad (6032:6032:6032) (6032:6032:6032))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\LEDS\[3\]\$latch\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (7974:7974:7974) (7974:7974:7974))
+        (PORT datac (3232:3232:3232) (3232:3232:3232))
+        (PORT datad (6031:6031:6031) (6031:6031:6031))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\A\[1\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (IOPATH padio combout (986:986:986) (986:986:986))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\A\[0\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (IOPATH padio combout (986:986:986) (986:986:986))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux10\~0\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (9770:9770:9770) (9770:9770:9770))
+        (PORT datab (10210:10210:10210) (10210:10210:10210))
+        (PORT datac (8455:8455:8455) (8455:8455:8455))
+        (PORT datad (6483:6483:6483) (6483:6483:6483))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB2\[0\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datab (10045:10045:10045) (10045:10045:10045))
+        (PORT datac (3188:3188:3188) (3188:3188:3188))
+        (PORT datad (6189:6189:6189) (6189:6189:6189))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux10\~2\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (8173:8173:8173) (8173:8173:8173))
+        (PORT datab (10169:10169:10169) (10169:10169:10169))
+        (PORT datac (10308:10308:10308) (10308:10308:10308))
+        (PORT datad (8132:8132:8132) (8132:8132:8132))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB3\[0\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (9902:9902:9902) (9902:9902:9902))
+        (PORT datac (2062:2062:2062) (2062:2062:2062))
+        (PORT datad (1950:1950:1950) (1950:1950:1950))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux10\~1\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (8179:8179:8179) (8179:8179:8179))
+        (PORT datab (10177:10177:10177) (10177:10177:10177))
+        (PORT datac (10304:10304:10304) (10304:10304:10304))
+        (PORT datad (8134:8134:8134) (8134:8134:8134))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB1\[0\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datab (9858:9858:9858) (9858:9858:9858))
+        (PORT datac (7625:7625:7625) (7625:7625:7625))
+        (PORT datad (1918:1918:1918) (1918:1918:1918))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB0\[0\]\~0\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (9776:9776:9776) (9776:9776:9776))
+        (PORT datab (10217:10217:10217) (10217:10217:10217))
+        (PORT datac (8448:8448:8448) (8448:8448:8448))
+        (PORT datad (6475:6475:6475) (6475:6475:6475))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB0\[0\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (9909:9909:9909) (9909:9909:9909))
+        (PORT datac (6157:6157:6157) (6157:6157:6157))
+        (PORT datad (5377:5377:5377) (5377:5377:5377))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux3\~0\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (8181:8181:8181) (8181:8181:8181))
+        (PORT datab (5445:5445:5445) (5445:5445:5445))
+        (PORT datac (2066:2066:2066) (2066:2066:2066))
+        (PORT datad (10181:10181:10181) (10181:10181:10181))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux3\~1\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (5371:5371:5371) (5371:5371:5371))
+        (PORT datab (1943:1943:1943) (1943:1943:1943))
+        (PORT datac (2063:2063:2063) (2063:2063:2063))
+        (PORT datad (10180:10180:10180) (10180:10180:10180))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB3\[1\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (11964:11964:11964) (11964:11964:11964))
+        (PORT datac (2061:2061:2061) (2061:2061:2061))
+        (PORT datad (1955:1955:1955) (1955:1955:1955))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB0\[1\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (11925:11925:11925) (11925:11925:11925))
+        (PORT datac (3108:3108:3108) (3108:3108:3108))
+        (PORT datad (5964:5964:5964) (5964:5964:5964))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB2\[1\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (11911:11911:11911) (11911:11911:11911))
+        (PORT datac (3161:3161:3161) (3161:3161:3161))
+        (PORT datad (6185:6185:6185) (6185:6185:6185))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux2\~0\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (9976:9976:9976) (9976:9976:9976))
+        (PORT datab (9989:9989:9989) (9989:9989:9989))
+        (PORT datac (5061:5061:5061) (5061:5061:5061))
+        (PORT datad (1949:1949:1949) (1949:1949:1949))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB1\[1\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (11912:11912:11912) (11912:11912:11912))
+        (PORT datac (7625:7625:7625) (7625:7625:7625))
+        (PORT datad (1964:1964:1964) (1964:1964:1964))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux2\~1\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (11534:11534:11534) (11534:11534:11534))
+        (PORT datab (5284:5284:5284) (5284:5284:5284))
+        (PORT datac (2074:2074:2074) (2074:2074:2074))
+        (PORT datad (1965:1965:1965) (1965:1965:1965))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB3\[2\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datab (10088:10088:10088) (10088:10088:10088))
+        (PORT datac (2087:2087:2087) (2087:2087:2087))
+        (PORT datad (3133:3133:3133) (3133:3133:3133))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB0\[2\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (11728:11728:11728) (11728:11728:11728))
+        (PORT datac (3153:3153:3153) (3153:3153:3153))
+        (PORT datad (5964:5964:5964) (5964:5964:5964))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB1\[2\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datab (8123:8123:8123) (8123:8123:8123))
+        (PORT datac (7759:7759:7759) (7759:7759:7759))
+        (PORT datad (1918:1918:1918) (1918:1918:1918))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux1\~0\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (9969:9969:9969) (9969:9969:9969))
+        (PORT datab (4888:4888:4888) (4888:4888:4888))
+        (PORT datac (11763:11763:11763) (11763:11763:11763))
+        (PORT datad (8273:8273:8273) (8273:8273:8273))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB2\[2\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datab (10087:10087:10087) (10087:10087:10087))
+        (PORT datac (2089:2089:2089) (2089:2089:2089))
+        (PORT datad (6191:6191:6191) (6191:6191:6191))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux1\~1\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (1861:1861:1861) (1861:1861:1861))
+        (PORT datab (1953:1953:1953) (1953:1953:1953))
+        (PORT datac (2090:2090:2090) (2090:2090:2090))
+        (PORT datad (10083:10083:10083) (10083:10083:10083))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB3\[3\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datab (9973:9973:9973) (9973:9973:9973))
+        (PORT datac (2073:2073:2073) (2073:2073:2073))
+        (PORT datad (3134:3134:3134) (3134:3134:3134))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB0\[3\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datab (8052:8052:8052) (8052:8052:8052))
+        (PORT datac (3158:3158:3158) (3158:3158:3158))
+        (PORT datad (5964:5964:5964) (5964:5964:5964))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB2\[3\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datab (9908:9908:9908) (9908:9908:9908))
+        (PORT datac (2076:2076:2076) (2076:2076:2076))
+        (PORT datad (6030:6030:6030) (6030:6030:6030))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux0\~0\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (9777:9777:9777) (9777:9777:9777))
+        (PORT datab (5532:5532:5532) (5532:5532:5532))
+        (PORT datac (2077:2077:2077) (2077:2077:2077))
+        (PORT datad (10220:10220:10220) (10220:10220:10220))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\CB1\[3\]\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT datab (9909:9909:9909) (9909:9909:9909))
+        (PORT datac (7755:7755:7755) (7755:7755:7755))
+        (PORT datad (1950:1950:1950) (1950:1950:1950))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_asynch_lcell")
+    (INSTANCE \\Mux0\~1\\.lecomb)
+    (DELAY
+      (ABSOLUTE
+        (PORT dataa (10066:10066:10066) (10066:10066:10066))
+        (PORT datab (5396:5396:5396) (5396:5396:5396))
+        (PORT datac (2037:2037:2037) (2037:2037:2037))
+        (PORT datad (1953:1953:1953) (1953:1953:1953))
+        (IOPATH dataa combout (2247:2247:2247) (2247:2247:2247))
+        (IOPATH datab combout (1931:1931:1931) (1931:1931:1931))
+        (IOPATH datac combout (968:968:968) (968:968:968))
+        (IOPATH datad combout (438:438:438) (438:438:438))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\LEDS\[0\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (PORT datain (4329:4329:4329) (4329:4329:4329))
+        (IOPATH datain padio (2008:2008:2008) (2008:2008:2008))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\LEDS\[1\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (PORT datain (6324:6324:6324) (6324:6324:6324))
+        (IOPATH datain padio (2008:2008:2008) (2008:2008:2008))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\LEDS\[2\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (PORT datain (6769:6769:6769) (6769:6769:6769))
+        (IOPATH datain padio (2008:2008:2008) (2008:2008:2008))
+      )
+    )
+  )
+  (CELL
+    (CELLTYPE "maxv_io")
+    (INSTANCE \\LEDS\[3\]\~I\\)
+    (DELAY
+      (ABSOLUTE
+        (PORT datain (6998:6998:6998) (6998:6998:6998))
+        (IOPATH datain padio (2008:2008:2008) (2008:2008:2008))
+      )
+    )
+  )
+)

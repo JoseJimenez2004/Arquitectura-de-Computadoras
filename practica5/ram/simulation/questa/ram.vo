@@ -1,0 +1,1396 @@
+// Copyright (C) 2024  Intel Corporation. All rights reserved.
+// Your use of Intel Corporation's design tools, logic functions 
+// and other software and tools, and any partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Intel Program License 
+// Subscription Agreement, the Intel Quartus Prime License Agreement,
+// the Intel FPGA IP License Agreement, or other applicable license
+// agreement, including, without limitation, that your use is for
+// the sole purpose of programming logic devices manufactured by
+// Intel and sold by Intel or its authorized distributors.  Please
+// refer to the applicable agreement for further details, at
+// https://fpgasoftware.intel.com/eula.
+
+// VENDOR "Altera"
+// PROGRAM "Quartus Prime"
+// VERSION "Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition"
+
+// DATE "06/17/2025 07:00:40"
+
+// 
+// Device: Altera 5M240ZT100C5 Package TQFP100
+// 
+
+// 
+// This Verilog file should be used for Questa Intel FPGA (Verilog) only
+// 
+
+`timescale 1 ps/ 1 ps
+
+module ram (
+	H,
+	A,
+	RW,
+	D,
+	LEDS);
+input 	H;
+input 	[1:0] A;
+input 	RW;
+output 	[3:0] D;
+output 	[3:0] LEDS;
+
+// Design Ports Information
+
+
+wire gnd;
+wire vcc;
+wire unknown;
+
+assign gnd = 1'b0;
+assign vcc = 1'b1;
+assign unknown = 1'bx;
+
+tri1 devclrn;
+tri1 devpor;
+tri1 devoe;
+wire \D[0]~0 ;
+wire \D[1]~1 ;
+wire \D[2]~2 ;
+wire \D[3]~3 ;
+wire \RW~combout ;
+wire \H~combout ;
+wire \D[3]~4_combout ;
+wire \LEDS[0]$latch~combout ;
+wire \LEDS[1]$latch~combout ;
+wire \LEDS[2]$latch~combout ;
+wire \LEDS[3]$latch~combout ;
+wire \Mux10~0_combout ;
+wire \Mux10~2_combout ;
+wire \CB0[0]~0_combout ;
+wire \Mux10~1_combout ;
+wire \Mux3~0_combout ;
+wire \Mux3~1_combout ;
+wire \Mux2~0_combout ;
+wire \Mux2~1_combout ;
+wire \Mux1~0_combout ;
+wire \Mux1~1_combout ;
+wire \Mux0~0_combout ;
+wire \Mux0~1_combout ;
+wire [1:0] \A~combout ;
+wire [3:0] CB2;
+wire [3:0] CB1;
+wire [3:0] CB0;
+wire [3:0] CB3;
+
+
+// Location: PIN_8,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 16mA
+maxv_io \D[0]~I (
+	.datain(\Mux3~1_combout ),
+	.oe(\D[3]~4_combout ),
+	.combout(\D[0]~0 ),
+	.padio(D[0]));
+// synopsys translate_off
+defparam \D[0]~I .operation_mode = "bidir";
+// synopsys translate_on
+
+// Location: PIN_51,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 16mA
+maxv_io \D[1]~I (
+	.datain(\Mux2~1_combout ),
+	.oe(\D[3]~4_combout ),
+	.combout(\D[1]~1 ),
+	.padio(D[1]));
+// synopsys translate_off
+defparam \D[1]~I .operation_mode = "bidir";
+// synopsys translate_on
+
+// Location: PIN_49,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 16mA
+maxv_io \D[2]~I (
+	.datain(\Mux1~1_combout ),
+	.oe(\D[3]~4_combout ),
+	.combout(\D[2]~2 ),
+	.padio(D[2]));
+// synopsys translate_off
+defparam \D[2]~I .operation_mode = "bidir";
+// synopsys translate_on
+
+// Location: PIN_37,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 16mA
+maxv_io \D[3]~I (
+	.datain(\Mux0~1_combout ),
+	.oe(\D[3]~4_combout ),
+	.combout(\D[3]~3 ),
+	.padio(D[3]));
+// synopsys translate_off
+defparam \D[3]~I .operation_mode = "bidir";
+// synopsys translate_on
+
+// Location: PIN_12,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+maxv_io \RW~I (
+	.datain(gnd),
+	.oe(gnd),
+	.combout(\RW~combout ),
+	.padio(RW));
+// synopsys translate_off
+defparam \RW~I .operation_mode = "input";
+// synopsys translate_on
+
+// Location: PIN_35,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+maxv_io \H~I (
+	.datain(gnd),
+	.oe(gnd),
+	.combout(\H~combout ),
+	.padio(H));
+// synopsys translate_off
+defparam \H~I .operation_mode = "input";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N1
+maxv_lcell \D[3]~4 (
+// Equation(s):
+// \D[3]~4_combout  = (((\RW~combout  & \H~combout )))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\RW~combout ),
+	.datad(\H~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\D[3]~4_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \D[3]~4 .lut_mask = "f000";
+defparam \D[3]~4 .operation_mode = "normal";
+defparam \D[3]~4 .output_mode = "comb_only";
+defparam \D[3]~4 .register_cascade_mode = "off";
+defparam \D[3]~4 .sum_lutc_input = "datac";
+defparam \D[3]~4 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X5_Y1_N8
+maxv_lcell \LEDS[0]$latch (
+// Equation(s):
+// \LEDS[0]$latch~combout  = ((GLOBAL(\D[3]~4_combout ) & ((\D[0]~0 ))) # (!GLOBAL(\D[3]~4_combout ) & (\LEDS[0]$latch~combout )))
+
+	.clk(gnd),
+	.dataa(\LEDS[0]$latch~combout ),
+	.datab(\D[0]~0 ),
+	.datac(vcc),
+	.datad(\D[3]~4_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LEDS[0]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \LEDS[0]$latch .lut_mask = "ccaa";
+defparam \LEDS[0]$latch .operation_mode = "normal";
+defparam \LEDS[0]$latch .output_mode = "comb_only";
+defparam \LEDS[0]$latch .register_cascade_mode = "off";
+defparam \LEDS[0]$latch .sum_lutc_input = "datac";
+defparam \LEDS[0]$latch .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y2_N2
+maxv_lcell \LEDS[1]$latch (
+// Equation(s):
+// \LEDS[1]$latch~combout  = ((GLOBAL(\D[3]~4_combout ) & (\D[1]~1 )) # (!GLOBAL(\D[3]~4_combout ) & ((\LEDS[1]$latch~combout ))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[1]~1 ),
+	.datac(\D[3]~4_combout ),
+	.datad(\LEDS[1]$latch~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LEDS[1]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \LEDS[1]$latch .lut_mask = "cfc0";
+defparam \LEDS[1]$latch .operation_mode = "normal";
+defparam \LEDS[1]$latch .output_mode = "comb_only";
+defparam \LEDS[1]$latch .register_cascade_mode = "off";
+defparam \LEDS[1]$latch .sum_lutc_input = "datac";
+defparam \LEDS[1]$latch .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X3_Y4_N2
+maxv_lcell \LEDS[2]$latch (
+// Equation(s):
+// \LEDS[2]$latch~combout  = ((GLOBAL(\D[3]~4_combout ) & (\D[2]~2 )) # (!GLOBAL(\D[3]~4_combout ) & ((\LEDS[2]$latch~combout ))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[2]~2 ),
+	.datac(\LEDS[2]$latch~combout ),
+	.datad(\D[3]~4_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LEDS[2]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \LEDS[2]$latch .lut_mask = "ccf0";
+defparam \LEDS[2]$latch .operation_mode = "normal";
+defparam \LEDS[2]$latch .output_mode = "comb_only";
+defparam \LEDS[2]$latch .register_cascade_mode = "off";
+defparam \LEDS[2]$latch .sum_lutc_input = "datac";
+defparam \LEDS[2]$latch .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X4_Y2_N3
+maxv_lcell \LEDS[3]$latch (
+// Equation(s):
+// \LEDS[3]$latch~combout  = ((GLOBAL(\D[3]~4_combout ) & (\D[3]~3 )) # (!GLOBAL(\D[3]~4_combout ) & ((\LEDS[3]$latch~combout ))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[3]~3 ),
+	.datac(\D[3]~4_combout ),
+	.datad(\LEDS[3]$latch~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LEDS[3]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \LEDS[3]$latch .lut_mask = "cfc0";
+defparam \LEDS[3]$latch .operation_mode = "normal";
+defparam \LEDS[3]$latch .output_mode = "comb_only";
+defparam \LEDS[3]$latch .register_cascade_mode = "off";
+defparam \LEDS[3]$latch .sum_lutc_input = "datac";
+defparam \LEDS[3]$latch .synch_mode = "off";
+// synopsys translate_on
+
+// Location: PIN_16,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+maxv_io \A[1]~I (
+	.datain(gnd),
+	.oe(gnd),
+	.combout(\A~combout [1]),
+	.padio(A[1]));
+// synopsys translate_off
+defparam \A[1]~I .operation_mode = "input";
+// synopsys translate_on
+
+// Location: PIN_58,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+maxv_io \A[0]~I (
+	.datain(gnd),
+	.oe(gnd),
+	.combout(\A~combout [0]),
+	.padio(A[0]));
+// synopsys translate_off
+defparam \A[0]~I .operation_mode = "input";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N9
+maxv_lcell \Mux10~0 (
+// Equation(s):
+// \Mux10~0_combout  = (!\A~combout [0] & (!\RW~combout  & (\A~combout [1] & \H~combout )))
+
+	.clk(gnd),
+	.dataa(\A~combout [0]),
+	.datab(\RW~combout ),
+	.datac(\A~combout [1]),
+	.datad(\H~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux10~0_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux10~0 .lut_mask = "1000";
+defparam \Mux10~0 .operation_mode = "normal";
+defparam \Mux10~0 .output_mode = "comb_only";
+defparam \Mux10~0 .register_cascade_mode = "off";
+defparam \Mux10~0 .sum_lutc_input = "datac";
+defparam \Mux10~0 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X4_Y4_N2
+maxv_lcell \CB2[0] (
+// Equation(s):
+// CB2[0] = ((GLOBAL(\Mux10~0_combout ) & (\D[0]~0 )) # (!GLOBAL(\Mux10~0_combout ) & ((CB2[0]))))
+
+	.clk(gnd),
+	.dataa(\D[0]~0 ),
+	.datab(vcc),
+	.datac(CB2[0]),
+	.datad(\Mux10~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB2[0]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB2[0] .lut_mask = "aaf0";
+defparam \CB2[0] .operation_mode = "normal";
+defparam \CB2[0] .output_mode = "comb_only";
+defparam \CB2[0] .register_cascade_mode = "off";
+defparam \CB2[0] .sum_lutc_input = "datac";
+defparam \CB2[0] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N6
+maxv_lcell \Mux10~2 (
+// Equation(s):
+// \Mux10~2_combout  = (\A~combout [0] & (!\RW~combout  & (\A~combout [1] & \H~combout )))
+
+	.clk(gnd),
+	.dataa(\A~combout [0]),
+	.datab(\RW~combout ),
+	.datac(\A~combout [1]),
+	.datad(\H~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux10~2_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux10~2 .lut_mask = "2000";
+defparam \Mux10~2 .operation_mode = "normal";
+defparam \Mux10~2 .output_mode = "comb_only";
+defparam \Mux10~2 .register_cascade_mode = "off";
+defparam \Mux10~2 .sum_lutc_input = "datac";
+defparam \Mux10~2 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N7
+maxv_lcell \CB3[0] (
+// Equation(s):
+// CB3[0] = ((\Mux10~2_combout  & (\D[0]~0 )) # (!\Mux10~2_combout  & ((CB3[0]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[0]~0 ),
+	.datac(CB3[0]),
+	.datad(\Mux10~2_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB3[0]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB3[0] .lut_mask = "ccf0";
+defparam \CB3[0] .operation_mode = "normal";
+defparam \CB3[0] .output_mode = "comb_only";
+defparam \CB3[0] .register_cascade_mode = "off";
+defparam \CB3[0] .sum_lutc_input = "datac";
+defparam \CB3[0] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N2
+maxv_lcell \CB0[0]~0 (
+// Equation(s):
+// \CB0[0]~0_combout  = (!\A~combout [0] & (!\RW~combout  & (!\A~combout [1] & \H~combout )))
+
+	.clk(gnd),
+	.dataa(\A~combout [0]),
+	.datab(\RW~combout ),
+	.datac(\A~combout [1]),
+	.datad(\H~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\CB0[0]~0_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB0[0]~0 .lut_mask = "0100";
+defparam \CB0[0]~0 .operation_mode = "normal";
+defparam \CB0[0]~0 .output_mode = "comb_only";
+defparam \CB0[0]~0 .register_cascade_mode = "off";
+defparam \CB0[0]~0 .sum_lutc_input = "datac";
+defparam \CB0[0]~0 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N0
+maxv_lcell \CB0[0] (
+// Equation(s):
+// CB0[0] = ((GLOBAL(\CB0[0]~0_combout ) & (\D[0]~0 )) # (!GLOBAL(\CB0[0]~0_combout ) & ((CB0[0]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[0]~0 ),
+	.datac(CB0[0]),
+	.datad(\CB0[0]~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB0[0]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB0[0] .lut_mask = "ccf0";
+defparam \CB0[0] .operation_mode = "normal";
+defparam \CB0[0] .output_mode = "comb_only";
+defparam \CB0[0] .register_cascade_mode = "off";
+defparam \CB0[0] .sum_lutc_input = "datac";
+defparam \CB0[0] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N4
+maxv_lcell \Mux10~1 (
+// Equation(s):
+// \Mux10~1_combout  = (\A~combout [0] & (!\RW~combout  & (!\A~combout [1] & \H~combout )))
+
+	.clk(gnd),
+	.dataa(\A~combout [0]),
+	.datab(\RW~combout ),
+	.datac(\A~combout [1]),
+	.datad(\H~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux10~1_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux10~1 .lut_mask = "0200";
+defparam \Mux10~1 .operation_mode = "normal";
+defparam \Mux10~1 .output_mode = "comb_only";
+defparam \Mux10~1 .register_cascade_mode = "off";
+defparam \Mux10~1 .sum_lutc_input = "datac";
+defparam \Mux10~1 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N3
+maxv_lcell \CB1[0] (
+// Equation(s):
+// CB1[0] = ((GLOBAL(\Mux10~1_combout ) & (\D[0]~0 )) # (!GLOBAL(\Mux10~1_combout ) & ((CB1[0]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[0]~0 ),
+	.datac(\Mux10~1_combout ),
+	.datad(CB1[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB1[0]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB1[0] .lut_mask = "cfc0";
+defparam \CB1[0] .operation_mode = "normal";
+defparam \CB1[0] .output_mode = "comb_only";
+defparam \CB1[0] .register_cascade_mode = "off";
+defparam \CB1[0] .sum_lutc_input = "datac";
+defparam \CB1[0] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N8
+maxv_lcell \Mux3~0 (
+// Equation(s):
+// \Mux3~0_combout  = (\A~combout [1] & (((\A~combout [0])))) # (!\A~combout [1] & ((\A~combout [0] & ((CB1[0]))) # (!\A~combout [0] & (CB0[0]))))
+
+	.clk(gnd),
+	.dataa(\A~combout [1]),
+	.datab(CB0[0]),
+	.datac(\A~combout [0]),
+	.datad(CB1[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux3~0_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux3~0 .lut_mask = "f4a4";
+defparam \Mux3~0 .operation_mode = "normal";
+defparam \Mux3~0 .output_mode = "comb_only";
+defparam \Mux3~0 .register_cascade_mode = "off";
+defparam \Mux3~0 .sum_lutc_input = "datac";
+defparam \Mux3~0 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X2_Y3_N5
+maxv_lcell \Mux3~1 (
+// Equation(s):
+// \Mux3~1_combout  = (\A~combout [1] & ((\Mux3~0_combout  & ((CB3[0]))) # (!\Mux3~0_combout  & (CB2[0])))) # (!\A~combout [1] & (((\Mux3~0_combout ))))
+
+	.clk(gnd),
+	.dataa(\A~combout [1]),
+	.datab(CB2[0]),
+	.datac(CB3[0]),
+	.datad(\Mux3~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux3~1_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux3~1 .lut_mask = "f588";
+defparam \Mux3~1 .operation_mode = "normal";
+defparam \Mux3~1 .output_mode = "comb_only";
+defparam \Mux3~1 .register_cascade_mode = "off";
+defparam \Mux3~1 .sum_lutc_input = "datac";
+defparam \Mux3~1 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X2_Y2_N6
+maxv_lcell \CB3[1] (
+// Equation(s):
+// CB3[1] = ((\Mux10~2_combout  & (\D[1]~1 )) # (!\Mux10~2_combout  & ((CB3[1]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[1]~1 ),
+	.datac(CB3[1]),
+	.datad(\Mux10~2_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB3[1]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB3[1] .lut_mask = "ccf0";
+defparam \CB3[1] .operation_mode = "normal";
+defparam \CB3[1] .output_mode = "comb_only";
+defparam \CB3[1] .register_cascade_mode = "off";
+defparam \CB3[1] .sum_lutc_input = "datac";
+defparam \CB3[1] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y2_N3
+maxv_lcell \CB0[1] (
+// Equation(s):
+// CB0[1] = ((GLOBAL(\CB0[0]~0_combout ) & (\D[1]~1 )) # (!GLOBAL(\CB0[0]~0_combout ) & ((CB0[1]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[1]~1 ),
+	.datac(CB0[1]),
+	.datad(\CB0[0]~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB0[1]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB0[1] .lut_mask = "ccf0";
+defparam \CB0[1] .operation_mode = "normal";
+defparam \CB0[1] .output_mode = "comb_only";
+defparam \CB0[1] .register_cascade_mode = "off";
+defparam \CB0[1] .sum_lutc_input = "datac";
+defparam \CB0[1] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y1_N8
+maxv_lcell \CB2[1] (
+// Equation(s):
+// CB2[1] = ((GLOBAL(\Mux10~0_combout ) & ((\D[1]~1 ))) # (!GLOBAL(\Mux10~0_combout ) & (CB2[1])))
+
+	.clk(gnd),
+	.dataa(CB2[1]),
+	.datab(vcc),
+	.datac(\D[1]~1 ),
+	.datad(\Mux10~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB2[1]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB2[1] .lut_mask = "f0aa";
+defparam \CB2[1] .operation_mode = "normal";
+defparam \CB2[1] .output_mode = "comb_only";
+defparam \CB2[1] .register_cascade_mode = "off";
+defparam \CB2[1] .sum_lutc_input = "datac";
+defparam \CB2[1] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y1_N6
+maxv_lcell \Mux2~0 (
+// Equation(s):
+// \Mux2~0_combout  = (\A~combout [0] & (((\A~combout [1])))) # (!\A~combout [0] & ((\A~combout [1] & ((CB2[1]))) # (!\A~combout [1] & (CB0[1]))))
+
+	.clk(gnd),
+	.dataa(\A~combout [0]),
+	.datab(CB0[1]),
+	.datac(\A~combout [1]),
+	.datad(CB2[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux2~0_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux2~0 .lut_mask = "f4a4";
+defparam \Mux2~0 .operation_mode = "normal";
+defparam \Mux2~0 .output_mode = "comb_only";
+defparam \Mux2~0 .register_cascade_mode = "off";
+defparam \Mux2~0 .sum_lutc_input = "datac";
+defparam \Mux2~0 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y1_N4
+maxv_lcell \CB1[1] (
+// Equation(s):
+// CB1[1] = ((GLOBAL(\Mux10~1_combout ) & (\D[1]~1 )) # (!GLOBAL(\Mux10~1_combout ) & ((CB1[1]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[1]~1 ),
+	.datac(\Mux10~1_combout ),
+	.datad(CB1[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB1[1]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB1[1] .lut_mask = "cfc0";
+defparam \CB1[1] .operation_mode = "normal";
+defparam \CB1[1] .output_mode = "comb_only";
+defparam \CB1[1] .register_cascade_mode = "off";
+defparam \CB1[1] .sum_lutc_input = "datac";
+defparam \CB1[1] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y1_N5
+maxv_lcell \Mux2~1 (
+// Equation(s):
+// \Mux2~1_combout  = (\A~combout [0] & ((\Mux2~0_combout  & (CB3[1])) # (!\Mux2~0_combout  & ((CB1[1]))))) # (!\A~combout [0] & (((\Mux2~0_combout ))))
+
+	.clk(gnd),
+	.dataa(\A~combout [0]),
+	.datab(CB3[1]),
+	.datac(\Mux2~0_combout ),
+	.datad(CB1[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux2~1_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux2~1 .lut_mask = "dad0";
+defparam \Mux2~1 .operation_mode = "normal";
+defparam \Mux2~1 .output_mode = "comb_only";
+defparam \Mux2~1 .register_cascade_mode = "off";
+defparam \Mux2~1 .sum_lutc_input = "datac";
+defparam \Mux2~1 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X6_Y2_N4
+maxv_lcell \CB0[2] (
+// Equation(s):
+// CB0[2] = ((GLOBAL(\CB0[0]~0_combout ) & (\D[2]~2 )) # (!GLOBAL(\CB0[0]~0_combout ) & ((CB0[2]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[2]~2 ),
+	.datac(CB0[2]),
+	.datad(\CB0[0]~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB0[2]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB0[2] .lut_mask = "ccf0";
+defparam \CB0[2] .operation_mode = "normal";
+defparam \CB0[2] .output_mode = "comb_only";
+defparam \CB0[2] .register_cascade_mode = "off";
+defparam \CB0[2] .sum_lutc_input = "datac";
+defparam \CB0[2] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y1_N2
+maxv_lcell \CB1[2] (
+// Equation(s):
+// CB1[2] = ((GLOBAL(\Mux10~1_combout ) & (\D[2]~2 )) # (!GLOBAL(\Mux10~1_combout ) & ((CB1[2]))))
+
+	.clk(gnd),
+	.dataa(\D[2]~2 ),
+	.datab(vcc),
+	.datac(\Mux10~1_combout ),
+	.datad(CB1[2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB1[2]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB1[2] .lut_mask = "afa0";
+defparam \CB1[2] .operation_mode = "normal";
+defparam \CB1[2] .output_mode = "comb_only";
+defparam \CB1[2] .register_cascade_mode = "off";
+defparam \CB1[2] .sum_lutc_input = "datac";
+defparam \CB1[2] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y1_N9
+maxv_lcell \Mux1~0 (
+// Equation(s):
+// \Mux1~0_combout  = (\A~combout [0] & (((\A~combout [1]) # (CB1[2])))) # (!\A~combout [0] & (CB0[2] & (!\A~combout [1])))
+
+	.clk(gnd),
+	.dataa(\A~combout [0]),
+	.datab(CB0[2]),
+	.datac(\A~combout [1]),
+	.datad(CB1[2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux1~0_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux1~0 .lut_mask = "aea4";
+defparam \Mux1~0 .operation_mode = "normal";
+defparam \Mux1~0 .output_mode = "comb_only";
+defparam \Mux1~0 .register_cascade_mode = "off";
+defparam \Mux1~0 .sum_lutc_input = "datac";
+defparam \Mux1~0 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X4_Y3_N2
+maxv_lcell \CB3[2] (
+// Equation(s):
+// CB3[2] = ((\Mux10~2_combout  & (\D[2]~2 )) # (!\Mux10~2_combout  & ((CB3[2]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[2]~2 ),
+	.datac(\Mux10~2_combout ),
+	.datad(CB3[2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB3[2]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB3[2] .lut_mask = "cfc0";
+defparam \CB3[2] .operation_mode = "normal";
+defparam \CB3[2] .output_mode = "comb_only";
+defparam \CB3[2] .register_cascade_mode = "off";
+defparam \CB3[2] .sum_lutc_input = "datac";
+defparam \CB3[2] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y1_N3
+maxv_lcell \CB2[2] (
+// Equation(s):
+// CB2[2] = ((GLOBAL(\Mux10~0_combout ) & (\D[2]~2 )) # (!GLOBAL(\Mux10~0_combout ) & ((CB2[2]))))
+
+	.clk(gnd),
+	.dataa(\D[2]~2 ),
+	.datab(vcc),
+	.datac(CB2[2]),
+	.datad(\Mux10~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB2[2]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB2[2] .lut_mask = "aaf0";
+defparam \CB2[2] .operation_mode = "normal";
+defparam \CB2[2] .output_mode = "comb_only";
+defparam \CB2[2] .register_cascade_mode = "off";
+defparam \CB2[2] .sum_lutc_input = "datac";
+defparam \CB2[2] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X7_Y1_N7
+maxv_lcell \Mux1~1 (
+// Equation(s):
+// \Mux1~1_combout  = (\A~combout [1] & ((\Mux1~0_combout  & (CB3[2])) # (!\Mux1~0_combout  & ((CB2[2]))))) # (!\A~combout [1] & (\Mux1~0_combout ))
+
+	.clk(gnd),
+	.dataa(\A~combout [1]),
+	.datab(\Mux1~0_combout ),
+	.datac(CB3[2]),
+	.datad(CB2[2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux1~1_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux1~1 .lut_mask = "e6c4";
+defparam \Mux1~1 .operation_mode = "normal";
+defparam \Mux1~1 .output_mode = "comb_only";
+defparam \Mux1~1 .register_cascade_mode = "off";
+defparam \Mux1~1 .sum_lutc_input = "datac";
+defparam \Mux1~1 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X4_Y2_N2
+maxv_lcell \CB0[3] (
+// Equation(s):
+// CB0[3] = ((GLOBAL(\CB0[0]~0_combout ) & (\D[3]~3 )) # (!GLOBAL(\CB0[0]~0_combout ) & ((CB0[3]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[3]~3 ),
+	.datac(CB0[3]),
+	.datad(\CB0[0]~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB0[3]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB0[3] .lut_mask = "ccf0";
+defparam \CB0[3] .operation_mode = "normal";
+defparam \CB0[3] .output_mode = "comb_only";
+defparam \CB0[3] .register_cascade_mode = "off";
+defparam \CB0[3] .sum_lutc_input = "datac";
+defparam \CB0[3] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X4_Y1_N7
+maxv_lcell \CB2[3] (
+// Equation(s):
+// CB2[3] = ((GLOBAL(\Mux10~0_combout ) & (\D[3]~3 )) # (!GLOBAL(\Mux10~0_combout ) & ((CB2[3]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[3]~3 ),
+	.datac(CB2[3]),
+	.datad(\Mux10~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB2[3]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB2[3] .lut_mask = "ccf0";
+defparam \CB2[3] .operation_mode = "normal";
+defparam \CB2[3] .output_mode = "comb_only";
+defparam \CB2[3] .register_cascade_mode = "off";
+defparam \CB2[3] .sum_lutc_input = "datac";
+defparam \CB2[3] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X4_Y1_N8
+maxv_lcell \Mux0~0 (
+// Equation(s):
+// \Mux0~0_combout  = (\A~combout [1] & (((\A~combout [0]) # (CB2[3])))) # (!\A~combout [1] & (CB0[3] & (!\A~combout [0])))
+
+	.clk(gnd),
+	.dataa(\A~combout [1]),
+	.datab(CB0[3]),
+	.datac(\A~combout [0]),
+	.datad(CB2[3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux0~0_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux0~0 .lut_mask = "aea4";
+defparam \Mux0~0 .operation_mode = "normal";
+defparam \Mux0~0 .output_mode = "comb_only";
+defparam \Mux0~0 .register_cascade_mode = "off";
+defparam \Mux0~0 .sum_lutc_input = "datac";
+defparam \Mux0~0 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X4_Y1_N5
+maxv_lcell \CB3[3] (
+// Equation(s):
+// CB3[3] = ((\Mux10~2_combout  & (\D[3]~3 )) # (!\Mux10~2_combout  & ((CB3[3]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[3]~3 ),
+	.datac(CB3[3]),
+	.datad(\Mux10~2_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB3[3]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB3[3] .lut_mask = "ccf0";
+defparam \CB3[3] .operation_mode = "normal";
+defparam \CB3[3] .output_mode = "comb_only";
+defparam \CB3[3] .register_cascade_mode = "off";
+defparam \CB3[3] .sum_lutc_input = "datac";
+defparam \CB3[3] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X4_Y1_N9
+maxv_lcell \CB1[3] (
+// Equation(s):
+// CB1[3] = ((GLOBAL(\Mux10~1_combout ) & (\D[3]~3 )) # (!GLOBAL(\Mux10~1_combout ) & ((CB1[3]))))
+
+	.clk(gnd),
+	.dataa(vcc),
+	.datab(\D[3]~3 ),
+	.datac(\Mux10~1_combout ),
+	.datad(CB1[3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(CB1[3]),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \CB1[3] .lut_mask = "cfc0";
+defparam \CB1[3] .operation_mode = "normal";
+defparam \CB1[3] .output_mode = "comb_only";
+defparam \CB1[3] .register_cascade_mode = "off";
+defparam \CB1[3] .sum_lutc_input = "datac";
+defparam \CB1[3] .synch_mode = "off";
+// synopsys translate_on
+
+// Location: LC_X4_Y1_N6
+maxv_lcell \Mux0~1 (
+// Equation(s):
+// \Mux0~1_combout  = (\A~combout [0] & ((\Mux0~0_combout  & (CB3[3])) # (!\Mux0~0_combout  & ((CB1[3]))))) # (!\A~combout [0] & (\Mux0~0_combout ))
+
+	.clk(gnd),
+	.dataa(\A~combout [0]),
+	.datab(\Mux0~0_combout ),
+	.datac(CB3[3]),
+	.datad(CB1[3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.cin(gnd),
+	.cin0(gnd),
+	.cin1(vcc),
+	.inverta(gnd),
+	.regcascin(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux0~1_combout ),
+	.regout(),
+	.cout(),
+	.cout0(),
+	.cout1());
+// synopsys translate_off
+defparam \Mux0~1 .lut_mask = "e6c4";
+defparam \Mux0~1 .operation_mode = "normal";
+defparam \Mux0~1 .output_mode = "comb_only";
+defparam \Mux0~1 .register_cascade_mode = "off";
+defparam \Mux0~1 .sum_lutc_input = "datac";
+defparam \Mux0~1 .synch_mode = "off";
+// synopsys translate_on
+
+// Location: PIN_39,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 16mA
+maxv_io \LEDS[0]~I (
+	.datain(\LEDS[0]$latch~combout ),
+	.oe(vcc),
+	.combout(),
+	.padio(LEDS[0]));
+// synopsys translate_off
+defparam \LEDS[0]~I .operation_mode = "output";
+// synopsys translate_on
+
+// Location: PIN_62,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 16mA
+maxv_io \LEDS[1]~I (
+	.datain(\LEDS[1]$latch~combout ),
+	.oe(vcc),
+	.combout(),
+	.padio(LEDS[1]));
+// synopsys translate_off
+defparam \LEDS[1]~I .operation_mode = "output";
+// synopsys translate_on
+
+// Location: PIN_97,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 16mA
+maxv_io \LEDS[2]~I (
+	.datain(\LEDS[2]$latch~combout ),
+	.oe(vcc),
+	.combout(),
+	.padio(LEDS[2]));
+// synopsys translate_off
+defparam \LEDS[2]~I .operation_mode = "output";
+// synopsys translate_on
+
+// Location: PIN_36,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 16mA
+maxv_io \LEDS[3]~I (
+	.datain(\LEDS[3]$latch~combout ),
+	.oe(vcc),
+	.combout(),
+	.padio(LEDS[3]));
+// synopsys translate_off
+defparam \LEDS[3]~I .operation_mode = "output";
+// synopsys translate_on
+
+endmodule

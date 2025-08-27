@@ -1,0 +1,583 @@
+TimeQuest Timing Analyzer report for Practica5
+Tue Jun 03 08:24:02 2025
+Quartus Prime Version 17.1.0 Build 590 10/25/2017 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Fmax Summary
+  6. Setup Summary
+  7. Hold Summary
+  8. Recovery Summary
+  9. Removal Summary
+ 10. Minimum Pulse Width Summary
+ 11. Setup: 'clk'
+ 12. Setup: 'clk_aux'
+ 13. Hold: 'clk'
+ 14. Hold: 'clk_aux'
+ 15. Setup Transfers
+ 16. Hold Transfers
+ 17. Report TCCS
+ 18. Report RSKM
+ 19. Unconstrained Paths Summary
+ 20. Clock Status Summary
+ 21. Unconstrained Input Ports
+ 22. Unconstrained Output Ports
+ 23. Unconstrained Input Ports
+ 24. Unconstrained Output Ports
+ 25. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2017  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                           ;
++-----------------------+-----------------------------------------------------+
+; Quartus Prime Version ; Version 17.1.0 Build 590 10/25/2017 SJ Lite Edition ;
+; Timing Analyzer       ; TimeQuest                                           ;
+; Revision Name         ; Practica5                                           ;
+; Device Family         ; MAX V                                               ;
+; Device Name           ; 5M240ZT100C5                                        ;
+; Timing Models         ; Final                                               ;
+; Delay Model           ; Slow Model                                          ;
+; Rise/Fall Delays      ; Unavailable                                         ;
++-----------------------+-----------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 2           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
++----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                              ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+-------------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets     ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+-------------+
+; clk        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk }     ;
+; clk_aux    ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk_aux } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+-------------+
+
+
++--------------------------------------------------+
+; Fmax Summary                                     ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 41.14 MHz  ; 41.14 MHz       ; clk        ;      ;
+; 177.68 MHz ; 177.68 MHz      ; clk_aux    ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++-----------------------------------+
+; Setup Summary                     ;
++---------+---------+---------------+
+; Clock   ; Slack   ; End Point TNS ;
++---------+---------+---------------+
+; clk     ; -23.305 ; -441.317      ;
+; clk_aux ; -4.628  ; -11.993       ;
++---------+---------+---------------+
+
+
++----------------------------------+
+; Hold Summary                     ;
++---------+--------+---------------+
+; Clock   ; Slack  ; End Point TNS ;
++---------+--------+---------------+
+; clk     ; -0.224 ; -0.224        ;
+; clk_aux ; 3.379  ; 0.000         ;
++---------+--------+---------------+
+
+
+--------------------
+; Recovery Summary ;
+--------------------
+No paths to report.
+
+
+-------------------
+; Removal Summary ;
+-------------------
+No paths to report.
+
+
++----------------------------------+
+; Minimum Pulse Width Summary      ;
++---------+--------+---------------+
+; Clock   ; Slack  ; End Point TNS ;
++---------+--------+---------------+
+; clk     ; -2.289 ; -2.289        ;
+; clk_aux ; 0.161  ; 0.000         ;
++---------+--------+---------------+
+
+
++-------------------------------------------------------------------------------------------------------------+
+; Setup: 'clk'                                                                                                ;
++---------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack   ; From Node    ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++---------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; -23.305 ; contador[10] ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 23.984     ;
+; -23.087 ; contador[11] ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 23.766     ;
+; -21.947 ; contador[10] ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 22.626     ;
+; -21.729 ; contador[11] ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 22.408     ;
+; -21.602 ; contador[9]  ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 22.281     ;
+; -21.277 ; contador[10] ; contador[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 21.956     ;
+; -21.059 ; contador[11] ; contador[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 21.738     ;
+; -20.804 ; contador[13] ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 21.483     ;
+; -20.410 ; contador[14] ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 21.089     ;
+; -20.244 ; contador[9]  ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.923     ;
+; -19.863 ; contador[8]  ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 20.542     ;
+; -19.746 ; contador[15] ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 20.425     ;
+; -19.681 ; contador[10] ; contador[23] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.360     ;
+; -19.680 ; contador[10] ; contador[20] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.359     ;
+; -19.678 ; contador[10] ; contador[21] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.357     ;
+; -19.677 ; contador[10] ; contador[25] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.356     ;
+; -19.676 ; contador[10] ; contador[13] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.355     ;
+; -19.676 ; contador[10] ; contador[22] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.355     ;
+; -19.674 ; contador[19] ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.353     ;
+; -19.574 ; contador[9]  ; contador[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.253     ;
+; -19.463 ; contador[11] ; contador[23] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.142     ;
+; -19.462 ; contador[11] ; contador[20] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.141     ;
+; -19.460 ; contador[11] ; contador[21] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.139     ;
+; -19.459 ; contador[11] ; contador[25] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.138     ;
+; -19.458 ; contador[11] ; contador[13] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.137     ;
+; -19.458 ; contador[11] ; contador[22] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.137     ;
+; -19.446 ; contador[13] ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.125     ;
+; -19.445 ; contador[10] ; contador[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.124     ;
+; -19.444 ; contador[10] ; contador[14] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.123     ;
+; -19.439 ; contador[10] ; contador[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 20.118     ;
+; -19.227 ; contador[11] ; contador[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 19.906     ;
+; -19.226 ; contador[11] ; contador[14] ; clk          ; clk         ; 1.000        ; 0.000      ; 19.905     ;
+; -19.221 ; contador[11] ; contador[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 19.900     ;
+; -19.176 ; contador[12] ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 19.855     ;
+; -19.052 ; contador[14] ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 19.731     ;
+; -18.776 ; contador[13] ; contador[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 19.455     ;
+; -18.752 ; contador[17] ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 19.431     ;
+; -18.505 ; contador[8]  ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 19.184     ;
+; -18.388 ; contador[15] ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 19.067     ;
+; -18.382 ; contador[14] ; contador[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 19.061     ;
+; -18.245 ; contador[19] ; contador[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.924     ;
+; -18.244 ; contador[19] ; contador[14] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.923     ;
+; -18.208 ; contador[18] ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.887     ;
+; -18.197 ; contador[19] ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 18.876     ;
+; -18.144 ; contador[19] ; contador[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.823     ;
+; -17.978 ; contador[9]  ; contador[23] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.657     ;
+; -17.977 ; contador[9]  ; contador[20] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.656     ;
+; -17.975 ; contador[9]  ; contador[21] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.654     ;
+; -17.974 ; contador[9]  ; contador[25] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.653     ;
+; -17.973 ; contador[9]  ; contador[13] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.652     ;
+; -17.973 ; contador[9]  ; contador[22] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.652     ;
+; -17.917 ; contador[7]  ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 18.596     ;
+; -17.835 ; contador[8]  ; contador[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.514     ;
+; -17.818 ; contador[12] ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.497     ;
+; -17.742 ; contador[9]  ; contador[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.421     ;
+; -17.741 ; contador[9]  ; contador[14] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.420     ;
+; -17.736 ; contador[9]  ; contador[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.415     ;
+; -17.718 ; contador[15] ; contador[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.397     ;
+; -17.674 ; contador[5]  ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 18.353     ;
+; -17.323 ; contador[17] ; contador[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.002     ;
+; -17.322 ; contador[17] ; contador[14] ; clk          ; clk         ; 1.000        ; 0.000      ; 18.001     ;
+; -17.275 ; contador[17] ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 17.954     ;
+; -17.222 ; contador[17] ; contador[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.901     ;
+; -17.180 ; contador[13] ; contador[23] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.859     ;
+; -17.179 ; contador[13] ; contador[20] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.858     ;
+; -17.177 ; contador[13] ; contador[21] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.856     ;
+; -17.176 ; contador[13] ; contador[25] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.855     ;
+; -17.175 ; contador[13] ; contador[13] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.854     ;
+; -17.175 ; contador[13] ; contador[22] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.854     ;
+; -17.148 ; contador[12] ; contador[19] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.827     ;
+; -16.944 ; contador[13] ; contador[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.623     ;
+; -16.943 ; contador[13] ; contador[14] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.622     ;
+; -16.938 ; contador[13] ; contador[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.617     ;
+; -16.786 ; contador[14] ; contador[23] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.465     ;
+; -16.785 ; contador[14] ; contador[20] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.464     ;
+; -16.783 ; contador[14] ; contador[21] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.462     ;
+; -16.782 ; contador[14] ; contador[25] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.461     ;
+; -16.781 ; contador[14] ; contador[13] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.460     ;
+; -16.781 ; contador[14] ; contador[22] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.460     ;
+; -16.779 ; contador[18] ; contador[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.458     ;
+; -16.778 ; contador[18] ; contador[14] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.457     ;
+; -16.731 ; contador[18] ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 17.410     ;
+; -16.678 ; contador[18] ; contador[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.357     ;
+; -16.559 ; contador[7]  ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.238     ;
+; -16.550 ; contador[14] ; contador[12] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.229     ;
+; -16.549 ; contador[14] ; contador[14] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.228     ;
+; -16.544 ; contador[14] ; contador[17] ; clk          ; clk         ; 1.000        ; 0.000      ; 17.223     ;
+; -16.514 ; contador[10] ; contador[7]  ; clk          ; clk         ; 1.000        ; 0.000      ; 17.193     ;
+; -16.511 ; contador[10] ; contador[0]  ; clk          ; clk         ; 1.000        ; 0.000      ; 17.190     ;
+; -16.425 ; contador[2]  ; clk_aux      ; clk          ; clk         ; 1.000        ; 0.000      ; 17.104     ;
+; -16.395 ; contador[19] ; contador[0]  ; clk          ; clk         ; 1.000        ; 0.000      ; 17.074     ;
+; -16.393 ; contador[19] ; contador[7]  ; clk          ; clk         ; 1.000        ; 0.000      ; 17.072     ;
+; -16.316 ; contador[5]  ; contador[15] ; clk          ; clk         ; 1.000        ; 0.000      ; 16.995     ;
+; -16.296 ; contador[11] ; contador[7]  ; clk          ; clk         ; 1.000        ; 0.000      ; 16.975     ;
+; -16.293 ; contador[11] ; contador[0]  ; clk          ; clk         ; 1.000        ; 0.000      ; 16.972     ;
+; -16.239 ; contador[8]  ; contador[23] ; clk          ; clk         ; 1.000        ; 0.000      ; 16.918     ;
+; -16.238 ; contador[8]  ; contador[20] ; clk          ; clk         ; 1.000        ; 0.000      ; 16.917     ;
+; -16.236 ; contador[8]  ; contador[21] ; clk          ; clk         ; 1.000        ; 0.000      ; 16.915     ;
+; -16.235 ; contador[8]  ; contador[25] ; clk          ; clk         ; 1.000        ; 0.000      ; 16.914     ;
+; -16.234 ; contador[8]  ; contador[13] ; clk          ; clk         ; 1.000        ; 0.000      ; 16.913     ;
++---------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Setup: 'clk_aux'                                                                                                         ;
++--------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node           ; To Node             ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; -4.628 ; contador_display[2] ; contador_display[1] ; clk_aux      ; clk_aux     ; 1.000        ; 0.000      ; 5.307      ;
+; -4.626 ; contador_display[2] ; contador_display[2] ; clk_aux      ; clk_aux     ; 1.000        ; 0.000      ; 5.305      ;
+; -4.343 ; contador_display[0] ; contador_display[2] ; clk_aux      ; clk_aux     ; 1.000        ; 0.000      ; 5.022      ;
+; -4.342 ; contador_display[0] ; contador_display[1] ; clk_aux      ; clk_aux     ; 1.000        ; 0.000      ; 5.021      ;
+; -2.757 ; contador_display[1] ; contador_display[2] ; clk_aux      ; clk_aux     ; 1.000        ; 0.000      ; 3.436      ;
+; -2.756 ; contador_display[1] ; contador_display[1] ; clk_aux      ; clk_aux     ; 1.000        ; 0.000      ; 3.435      ;
+; -2.739 ; contador_display[0] ; contador_display[0] ; clk_aux      ; clk_aux     ; 1.000        ; 0.000      ; 3.418      ;
++--------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Hold: 'clk'                                                                                                ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node    ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; -0.224 ; clk_aux      ; clk_aux      ; clk_aux      ; clk         ; 0.000        ; 4.946      ; 5.255      ;
+; 0.276  ; clk_aux      ; clk_aux      ; clk_aux      ; clk         ; -0.500       ; 4.946      ; 5.255      ;
+; 6.005  ; contador[24] ; contador[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 6.044      ;
+; 6.007  ; contador[24] ; contador[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 6.046      ;
+; 6.010  ; contador[24] ; contador[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 6.049      ;
+; 6.015  ; contador[24] ; contador[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 6.054      ;
+; 6.018  ; contador[24] ; contador[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 6.057      ;
+; 6.019  ; contador[24] ; contador[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 6.058      ;
+; 6.019  ; contador[24] ; contador[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 6.058      ;
+; 6.796  ; contador[1]  ; contador[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 6.835      ;
+; 6.799  ; contador[1]  ; contador[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 6.838      ;
+; 7.552  ; contador[24] ; contador[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 7.591      ;
+; 7.554  ; contador[24] ; contador[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 7.593      ;
+; 7.862  ; contador[25] ; contador[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 7.901      ;
+; 8.284  ; contador[4]  ; contador[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 8.323      ;
+; 8.287  ; contador[4]  ; contador[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 8.326      ;
+; 8.546  ; contador[0]  ; contador[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 8.585      ;
+; 8.549  ; contador[0]  ; contador[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 8.588      ;
+; 9.073  ; contador[16] ; contador[16] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.112      ;
+; 9.180  ; contador[4]  ; contador[4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 9.219      ;
+; 9.259  ; contador[25] ; contador[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.298      ;
+; 9.261  ; contador[25] ; contador[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.300      ;
+; 9.264  ; contador[25] ; contador[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.303      ;
+; 9.269  ; contador[25] ; contador[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.308      ;
+; 9.272  ; contador[25] ; contador[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.311      ;
+; 9.273  ; contador[25] ; contador[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.312      ;
+; 9.303  ; contador[24] ; contador[17] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.342      ;
+; 9.343  ; contador[1]  ; contador[1]  ; clk          ; clk         ; 0.000        ; 0.000      ; 9.382      ;
+; 9.356  ; contador[24] ; clk_aux      ; clk          ; clk         ; 0.000        ; 0.000      ; 9.395      ;
+; 9.356  ; contador[22] ; contador[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.395      ;
+; 9.368  ; contador[2]  ; contador[2]  ; clk          ; clk         ; 0.000        ; 0.000      ; 9.407      ;
+; 9.393  ; contador[20] ; contador[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.432      ;
+; 9.403  ; contador[24] ; contador[14] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.442      ;
+; 9.404  ; contador[24] ; contador[12] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.443      ;
+; 9.554  ; contador[23] ; contador[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.593      ;
+; 9.589  ; contador[12] ; contador[12] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.628      ;
+; 9.625  ; contador[5]  ; contador[5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 9.664      ;
+; 9.724  ; contador[1]  ; contador[17] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.763      ;
+; 9.729  ; contador[1]  ; contador[14] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.768      ;
+; 9.730  ; contador[1]  ; contador[12] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.769      ;
+; 9.840  ; contador[19] ; contador[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 9.879      ;
+; 9.961  ; contador[1]  ; contador[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.000     ;
+; 9.961  ; contador[1]  ; contador[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.000     ;
+; 9.962  ; contador[1]  ; contador[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.001     ;
+; 9.963  ; contador[1]  ; contador[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.002     ;
+; 9.965  ; contador[1]  ; contador[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.004     ;
+; 9.966  ; contador[1]  ; contador[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.005     ;
+; 10.033 ; contador[3]  ; contador[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.072     ;
+; 10.036 ; contador[3]  ; contador[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.075     ;
+; 10.047 ; contador[6]  ; contador[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.086     ;
+; 10.050 ; contador[6]  ; contador[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.089     ;
+; 10.109 ; contador[3]  ; contador[4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.148     ;
+; 10.143 ; contador[20] ; contador[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.182     ;
+; 10.145 ; contador[20] ; contador[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.184     ;
+; 10.148 ; contador[0]  ; contador[1]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.187     ;
+; 10.153 ; contador[20] ; contador[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.192     ;
+; 10.156 ; contador[20] ; contador[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.195     ;
+; 10.157 ; contador[20] ; contador[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.196     ;
+; 10.157 ; contador[20] ; contador[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.196     ;
+; 10.271 ; contador[2]  ; contador[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.310     ;
+; 10.274 ; contador[2]  ; contador[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.313     ;
+; 10.410 ; contador[4]  ; contador[5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.449     ;
+; 10.450 ; contador[19] ; contador[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.489     ;
+; 10.512 ; contador[3]  ; contador[5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.551     ;
+; 10.517 ; contador[0]  ; contador[2]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.556     ;
+; 10.624 ; contador[18] ; contador[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.663     ;
+; 10.697 ; contador[19] ; contador[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.736     ;
+; 10.702 ; contador[14] ; contador[16] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.741     ;
+; 10.792 ; contador[21] ; contador[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.831     ;
+; 10.792 ; contador[1]  ; contador[2]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.831     ;
+; 10.806 ; contador[25] ; contador[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.845     ;
+; 10.808 ; contador[25] ; contador[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.847     ;
+; 10.832 ; contador[0]  ; contador[4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.871     ;
+; 10.833 ; contador[24] ; contador[15] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.872     ;
+; 10.840 ; contador[2]  ; contador[4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 10.879     ;
+; 10.841 ; contador[18] ; contador[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.880     ;
+; 10.862 ; contador[21] ; contador[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.901     ;
+; 10.864 ; contador[21] ; contador[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.903     ;
+; 10.867 ; contador[21] ; contador[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.906     ;
+; 10.871 ; contador[18] ; contador[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.910     ;
+; 10.872 ; contador[21] ; contador[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.911     ;
+; 10.876 ; contador[21] ; contador[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.915     ;
+; 10.876 ; contador[21] ; contador[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.915     ;
+; 10.893 ; contador[23] ; contador[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 10.932     ;
+; 11.003 ; contador[6]  ; contador[6]  ; clk          ; clk         ; 0.000        ; 0.000      ; 11.042     ;
+; 11.006 ; contador[12] ; contador[16] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.045     ;
+; 11.008 ; contador[18] ; contador[18] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.047     ;
+; 11.062 ; contador[22] ; contador[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.101     ;
+; 11.091 ; contador[0]  ; contador[5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 11.130     ;
+; 11.091 ; contador[22] ; contador[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.130     ;
+; 11.099 ; contador[2]  ; contador[5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 11.138     ;
+; 11.107 ; contador[1]  ; contador[4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 11.146     ;
+; 11.112 ; contador[16] ; contador[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.151     ;
+; 11.114 ; contador[16] ; contador[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.153     ;
+; 11.117 ; contador[16] ; contador[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.156     ;
+; 11.122 ; contador[16] ; contador[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.161     ;
+; 11.125 ; contador[16] ; contador[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.164     ;
+; 11.126 ; contador[16] ; contador[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.165     ;
+; 11.126 ; contador[16] ; contador[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.165     ;
+; 11.143 ; contador[17] ; contador[17] ; clk          ; clk         ; 0.000        ; 0.000      ; 11.182     ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------+
+; Hold: 'clk_aux'                                                                                                         ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node           ; To Node             ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; 3.379 ; contador_display[0] ; contador_display[0] ; clk_aux      ; clk_aux     ; 0.000        ; 0.000      ; 3.418      ;
+; 3.396 ; contador_display[1] ; contador_display[1] ; clk_aux      ; clk_aux     ; 0.000        ; 0.000      ; 3.435      ;
+; 3.397 ; contador_display[1] ; contador_display[2] ; clk_aux      ; clk_aux     ; 0.000        ; 0.000      ; 3.436      ;
+; 4.982 ; contador_display[0] ; contador_display[1] ; clk_aux      ; clk_aux     ; 0.000        ; 0.000      ; 5.021      ;
+; 4.983 ; contador_display[0] ; contador_display[2] ; clk_aux      ; clk_aux     ; 0.000        ; 0.000      ; 5.022      ;
+; 5.266 ; contador_display[2] ; contador_display[2] ; clk_aux      ; clk_aux     ; 0.000        ; 0.000      ; 5.305      ;
+; 5.268 ; contador_display[2] ; contador_display[1] ; clk_aux      ; clk_aux     ; 0.000        ; 0.000      ; 5.307      ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 975      ; 0        ; 0        ; 0        ;
+; clk_aux    ; clk      ; 1        ; 1        ; 0        ; 0        ;
+; clk_aux    ; clk_aux  ; 7        ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 975      ; 0        ; 0        ; 0        ;
+; clk_aux    ; clk      ; 1        ; 1        ; 0        ; 0        ;
+; clk_aux    ; clk_aux  ; 7        ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 11    ; 11   ;
+; Unconstrained Input Port Paths  ; 91    ; 91   ;
+; Unconstrained Output Ports      ; 12    ; 12   ;
+; Unconstrained Output Port Paths ; 124   ; 124  ;
++---------------------------------+-------+------+
+
+
++----------------------------------------+
+; Clock Status Summary                   ;
++---------+---------+------+-------------+
+; Target  ; Clock   ; Type ; Status      ;
++---------+---------+------+-------------+
+; clk     ; clk     ; Base ; Constrained ;
+; clk_aux ; clk_aux ; Base ; Constrained ;
++---------+---------+------+-------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                         ;
++------------+--------------------------------------------------------------------------------------+
+; Input Port ; Comment                                                                              ;
++------------+--------------------------------------------------------------------------------------+
+; f1         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; f2         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; f3         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rs[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rs[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rs[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rs[3]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rt[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rt[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rt[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rt[3]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++------------+--------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                          ;
++-------------+---------------------------------------------------------------------------------------+
+; Output Port ; Comment                                                                               ;
++-------------+---------------------------------------------------------------------------------------+
+; display[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[6]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rd[0]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rd[1]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rd[2]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rd[3]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; salida      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+---------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                         ;
++------------+--------------------------------------------------------------------------------------+
+; Input Port ; Comment                                                                              ;
++------------+--------------------------------------------------------------------------------------+
+; f1         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; f2         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; f3         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rs[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rs[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rs[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rs[3]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rt[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rt[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rt[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rt[3]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++------------+--------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                          ;
++-------------+---------------------------------------------------------------------------------------+
+; Output Port ; Comment                                                                               ;
++-------------+---------------------------------------------------------------------------------------+
+; display[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; display[6]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rd[0]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rd[1]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rd[2]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rd[3]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; salida      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+---------------------------------------------------------------------------------------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime TimeQuest Timing Analyzer
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Lite Edition
+    Info: Processing started: Tue Jun 03 08:23:58 2025
+Info: Command: quartus_sta Practica5 -c Practica5
+Info: qsta_default_script.tcl version: #3
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'Practica5.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name clk clk
+    Info (332105): create_clock -period 1.000 -name clk_aux clk_aux
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Can't run Report Timing Closure Recommendations. The current device family is not supported.
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -23.305
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):   -23.305            -441.317 clk 
+    Info (332119):    -4.628             -11.993 clk_aux 
+Info (332146): Worst-case hold slack is -0.224
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -0.224              -0.224 clk 
+    Info (332119):     3.379               0.000 clk_aux 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -2.289
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -2.289              -2.289 clk 
+    Info (332119):     0.161               0.000 clk_aux 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus Prime TimeQuest Timing Analyzer was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 4671 megabytes
+    Info: Processing ended: Tue Jun 03 08:24:02 2025
+    Info: Elapsed time: 00:00:04
+    Info: Total CPU time (on all processors): 00:00:03
+
+

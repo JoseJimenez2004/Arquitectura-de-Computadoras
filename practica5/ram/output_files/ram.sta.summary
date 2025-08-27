@@ -1,0 +1,37 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Setup 'RW'
+Slack : -16.692
+TNS   : -172.691
+
+Type  : Setup 'H'
+Slack : -15.553
+TNS   : -139.493
+
+Type  : Hold 'H'
+Slack : -0.649
+TNS   : -0.649
+
+Type  : Hold 'RW'
+Slack : 2.317
+TNS   : 0.000
+
+Type  : Recovery 'RW'
+Slack : -10.647
+TNS   : -24.190
+
+Type  : Removal 'RW'
+Slack : 2.442
+TNS   : 0.000
+
+Type  : Minimum Pulse Width 'H'
+Slack : -2.289
+TNS   : -2.289
+
+Type  : Minimum Pulse Width 'RW'
+Slack : -2.289
+TNS   : -2.289
+
+------------------------------------------------------------

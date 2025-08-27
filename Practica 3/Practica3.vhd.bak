@@ -1,0 +1,96 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity practica3 is
+    Port ( 
+        clk : in STD_LOGIC;
+        reset : in STD_LOGIC;
+        -- Botones para operaciones
+        btn_carga : in STD_LOGIC;
+        btn_suma : in STD_LOGIC;
+        btn_negar : in STD_LOGIC;
+        btn_mostrar_suma : in STD_LOGIC;
+        btn_mostrar_resta : in STD_LOGIC;
+        btn_corrimiento : in STD_LOGIC;
+        -- Valores de entrada de 4 bits
+        valor_a : in STD_LOGIC_VECTOR(3 downto 0);
+        valor_b : in STD_LOGIC_VECTOR(3 downto 0);
+        -- Salida para mostrar
+        resultado : out STD_LOGIC_VECTOR(3 downto 0);
+        -- Banderas
+        flag_suma : out STD_LOGIC;
+        flag_resta : out STD_LOGIC;
+        flag_corrimiento : out STD_LOGIC
+    );
+end practica3;
+
+architecture Behavioral of practica3 is
+    -- Registros internos
+    signal reg_a : STD_LOGIC_VECTOR(3 downto 0) := (others => '0');
+    signal reg_b : STD_LOGIC_VECTOR(3 downto 0) := (others => '0');
+    signal reg_resultado : STD_LOGIC_VECTOR(3 downto 0) := (others => '0');
+    signal modo_operacion : STD_LOGIC_VECTOR(2 downto 0) := "000"; -- 000: ninguno, 001: suma, 010: negar, 011: mostrar suma, 100: mostrar resta, 101: corrimiento
+begin
+    process(clk, reset)
+    begin
+        if reset = '1' then
+            reg_a <= (others => '0');
+            reg_b <= (others => '0');
+            reg_resultado <= (others => '0');
+            modo_operacion <= "000";
+            flag_suma <= '0';
+            flag_resta <= '0';
+            flag_corrimiento <= '0';
+        elsif rising_edge(clk) then
+            -- Por defecto: banderas apagadas
+            flag_suma <= '0';
+            flag_resta <= '0';
+            flag_corrimiento <= '0';
+            
+            -- Cargar datos cuando se presiona el botón
+            if btn_carga = '1' then
+                reg_a <= valor_a;
+                reg_b <= valor_b;
+                modo_operacion <= "000";
+            end if;
+            
+            -- Operación de suma
+            if btn_suma = '1' then
+                reg_resultado <= std_logic_vector(unsigned(reg_a) + unsigned(reg_b));
+                modo_operacion <= "001";
+                flag_suma <= '1';
+            end if;
+            
+            -- Operación de negación
+            if btn_negar = '1' then
+                reg_resultado <= not reg_a;  -- Negando el valor A
+                modo_operacion <= "010";
+            end if;
+            
+            -- Mostrar instrucción de suma
+            if btn_mostrar_suma = '1' then
+                modo_operacion <= "011";
+                flag_suma <= '1';
+            end if;
+            
+            -- Mostrar instrucción de resta
+            if btn_mostrar_resta = '1' then
+                reg_resultado <= std_logic_vector(unsigned(reg_a) - unsigned(reg_b));
+                modo_operacion <= "100";
+                flag_resta <= '1';
+            end if;
+            
+            -- Operación de corrimiento
+            if btn_corrimiento = '1' then
+                reg_resultado <= reg_a(2 downto 0) & '0';  -- Corrimiento a la izquierda
+                modo_operacion <= "101";
+                flag_corrimiento <= '1';
+            end if;
+        end if;
+    end process;
+    
+    -- Salida del resultado
+    resultado <= reg_resultado;
+    
+end Behavioral;

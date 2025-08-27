@@ -1,0 +1,47 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity ALU_2B is
+    port ( 
+        Z2,Z1,Z0,B0,B1,C0,A0,A1   : in STD_LOGIC;
+        r0,r1,C2   : out STD_LOGIC
+    );
+end ALU_2B;
+
+architecture alu of ALU_2B is
+
+    signal Yi0, Yi1, Ci, Ci0, Ci1, C1: STD_LOGIC;
+
+begin
+    PROCESS (Z2)
+    begin
+            Yi0  	<= ((Z1 and (NOT B0)) or (Z0 and B0));
+            Yi1  	<= ((Z1 and (NOT B1)) or (Z0 and B1));
+            Ci  	<= (Z2 and C0);
+            Ci0 	<= ((Yi0 and Ci) or (A0 and Ci) or (Yi0 and A0));
+            C1  	<= (Ci0 and Z2);
+            Ci1 	<= ((Yi1 and C1) or (A1 and C1) or (Yi1 and A1));				
+            C2 	<= Ci1;
+				
+            if Z1 = '0' and Z0 = '0' then
+                r0 <= A0;
+                r1 <= A1;
+            end if;
+		  
+            if Z1 = '0' and Z0 = '1' then
+                r0 <= A0 xor B0;
+                r1 <= A1 xor B1;
+            end if;				
+				
+            if Z1 = '1' and Z0 = '0' then
+                r0 <= A0 xor NOT B0;
+                r1 <= A1 xor NOT B1;
+            end if;
+		  
+            if Z1 = '1' and Z0 = '1' then
+                r0 <= NOT A0;
+                r1 <= NOT A1;
+            end if;
+				
+    end process;
+end alu;
